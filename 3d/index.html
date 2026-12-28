@@ -125,9 +125,9 @@ const gl=(x1,y1,x2,y2,zz)=>{const v=x1===x2;B(g,x1-(v?.06:0),y1-(v?0:.06),x2+(v?
 gl(45.9,10,45.9,27,z);gl(41,10.1,45.9,10.1,z);gl(41,26.9,45.9,26.9,z);gl(4,37.9,18,37.9,z);gl(4.1,35,4.1,37.9,z);gl(17.9,35,17.9,37.9,z)}
 // second
 let swing;
-{const g=G.s,z=L.s;poly(g,full,z,.5,tileT,hole);poly(g,full,z-.5,.05,m.ceil,hole);B(g,28.2,5.2,40.8,20.8,z,z+.07,m.deck);B(g,32.2,20.8,40.8,34.8,z,z+.07,m.deck);fl(g,z,28.5,27,32,35,m.slab);fl(g,z,4,16,12,21,m.wet);fl(g,z,23,21,28,23.6,m.wet);
-wall(g,z,4,5,28,5,[['w',7,15],['w',20,26]]);wall(g,z,4,5,4,35,[['w',8,13],['w',17.5,19.5],['w',24,29]]);wall(g,z,4,35,32,35,[['w',8,14],['w',23,27]]);wall(g,z,28,5,28,21,[['w',7,12],['g',16.8,20,1]]);wall(g,z,28,21,32,21);wall(g,z,32,21,32,35,[['g',22.5,25.7,1]]);
-I(g,z,18,5,18,16);I(g,z,4,16,28,16,[['d',13.5,16.3],['d',19.2,22.2]]);I(g,z,12,16,12,21,[['d',17,19.5]]);I(g,z,4,21,18,21);I(g,z,23,21,28,21,[['d',23.4,27.6]]);I(g,z,23,23.6,28,23.6);pic(g,z,23.8,23.8,27.2,23.9,m.gold);pic(g,z,24.2,23.9,26.8,23.93,m.earth);I(g,z,23,21,23,23.6);I(g,z,28,21,28,23.6);I(g,z,18,21,18,35,[['d',22.5,25.5]]);I(g,z,18,27,32,27,[['o',28.2,31.8]]);
+{const g=G.s,z=L.s;poly(g,full,z,.5,tileT,hole);poly(g,full,z-.5,.05,m.ceil,hole);B(g,28.2,5.2,40.8,20.8,z,z+.07,m.deck);B(g,32.2,20.8,40.8,34.8,z,z+.07,m.deck);fl(g,z,28.5,27,32,35,m.slab);fl(g,z,4,16,12,21,m.wet);fl(g,z,23,21,32,23.6,m.wet);
+wall(g,z,4,5,28,5,[['w',7,15],['w',20,26]]);wall(g,z,4,5,4,35,[['w',8,13],['w',17.5,19.5],['w',24,29]]);wall(g,z,4,35,32,35,[['w',8,14],['w',23,27]]);wall(g,z,28,5,28,21,[['w',7,12],['g',16.8,20,1]]);wall(g,z,28,21,32,21);wall(g,z,32,21,32,35,[['g',23.9,26.8,1]]);
+I(g,z,18,5,18,16);I(g,z,4,16,28,16,[['d',13.5,16.3],['d',19.2,22.2]]);I(g,z,12,16,12,21,[['d',17,19.5]]);I(g,z,4,21,18,21);I(g,z,23,21,28,21,[['d',23.4,27.6]]);I(g,z,23,23.6,31.8,23.6);for(const x of[28.55,30.04])B(g,x,23.79,x+1.45,23.85,z+.15,z+7.6,m.sand);pic(g,z,23.8,23.8,27.2,23.9,m.gold);pic(g,z,24.2,23.9,26.8,23.93,m.earth);I(g,z,23,21,23,23.6);I(g,z,28,21,28,23.6);I(g,z,18,21,18,35,[['d',22.5,25.5]]);I(g,z,18,27,32,27,[['o',28.2,31.8]]);
 bed(g,z,8,28,6,6.6,'s');counter(g,z,18.3,5.4,27.7,7.5);counter(g,z,25.6,7.5,27.7,15.6);B(g,20,5.7,22.4,5.9,z+3.3,z+5,m.dark);B(g,23,5.7,25.4,5.9,z+3.3,z+5,m.dark);chair(g,z,21.8,8.2);chair(g,z,23.8,11.8);B(g,26.2,9,27.4,10.4,z+2.9,z+3.9,m.earth);
 B(g,23.4,21.4,25.4,23.4,z,z+2.8,m.white);counter(g,z,25.9,21.4,27.7,23);stairs(g,z);
 fl(g,z,4.3,21.3,17.7,34.7,m.oak);fl(g,z,18.2,5.2,27.8,15.8,m.oak);fl(g,z,4.3,5.3,17.7,15.7,m.dark);
@@ -142,7 +142,7 @@ B(g,30,11.3,37.2,11.7,z+8.6,z+9.1,m.wood);
 const o=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.25,bevelEnabled:false}),m.sand);o.position.set(X(28.3),z+4,Z(4.88));add(g,o);B(g,28.2,4.75,40.9,5.25,z+9,z+9.25,m.wood);for(const x of[28.3,40.7])B(g,x-.15,4.8,x+.15,5.2,z+4,z+9,m.wood)}
 swing=new T.Group;swing.position.set(0,z+8.6,Z(11.5));g.add(swing);const sb=(x1,y1,x2,y2,a,b,mt)=>{const o=B(swing,x1,y1,x2,y2,a,b,mt);o.position.z-=Z(11.5);return o};
 sb(31,10.4,36.2,12.6,-7,-6.7,m.wood);sb(31,10.4,36.2,12.6,-6.7,-6.3,m.earth);sb(31,10.3,36.2,10.5,-6.7,-4.6,m.wood);for(const x of[31.1,36.1])for(const y of[10.6,12.4])sb(x-.05,y-.05,x+.05,y+.05,-6.7,0,m.dark);
-for(const y of[26.5,30.5]){B(g,32.8,y,36.6,y+3,z,z+1.4,m.wood);for(let i=0;i<4;i++){const o=new T.Mesh(new T.IcosahedronGeometry(.65,0),i%2?m.leaf:m.leaf2);o.position.set(X(33.4+i*.9),z+1.8,Z(y+1+(i%2)));add(g,o)}}}
+for(const y of[27.2,30.9]){B(g,32.8,y,36.6,y+3,z,z+1.4,m.wood);for(let i=0;i<4;i++){const o=new T.Mesh(new T.IcosahedronGeometry(.65,0),i%2?m.leaf:m.leaf2);o.position.set(X(33.4+i*.9),z+1.8,Z(y+1+(i%2)));add(g,o)}}}
 // roof
 {const g=G.r,z=L.r;poly(g,top,z,.5,m.slab,hole);poly(g,top,z-.5,.05,m.ceil,hole);fl(g,z,28.5,27,32,35,m.slab);
 B(g,3.2,34.9,32.6,36.2,z-.5,z,m.wall);
@@ -192,12 +192,12 @@ const S=[
 ['Study','A quiet 5 × 8 ft room with a north window.',[[41,18,11.5],[37.4,17.6,11.5],[35.6,14.6,11.5],[25,14.5,11.5],[21.4,14.5,11.5],[21.5,12.2,11.5]],[21.4,5.5,3.6]],
 ['Bedroom 2','For the kids or guests, 11 × 11 ft.',[[21.4,14.5,11.5],[16,14.5,11.5],[13.6,14.4,11.5],[13,13.6,11.5]],[7.6,8,3]],
 ['Master bedroom','14 × 14 ft in the southwest, with a wardrobe room, bathroom and its own balcony.',[[13.6,14.4,11.5],[16.4,14.5,11.5],[21,16,11.5],[21,24,11.5],[18,24,11.5],[16.4,24,11.5]],[9.4,33,2.6]],
-['Hidden laundry','Coming up, you see a clean art wall. The washing machine and sink are behind it, closed off by folding doors on this inner side, close to the terrace.',[[18,24,11.5],[21,24.2,11.5],[29,24.6,11.5],...up(11.5),[30,25.4,22],[21,25,22],[20.6,19,22],[21.8,17.7,22]],[25.4,21.9,2.4]],
+['Hidden laundry','Coming up, you see one clean art wall, with a store cupboard behind flat doors. The washing machine and sink are behind it, closed off by folding doors on this inner side, close to the terrace.',[[18,24,11.5],[21,24.2,11.5],[29,24.6,11.5],...up(11.5),[30,25.4,22],[21,25,22],[20.6,19,22],[21.8,17.7,22]],[25.4,21.9,2.4]],
 ['Your tech room','Work desk under the north window, electronics bench on the east wall, parts shelf on the left.',[[20.7,17.6,22],[20.7,16,22],[20.4,14.4,22]],[25,7,3.2]],
 ['Gym or media room','14 × 11 ft, with a mirror wall and TV.',[[20.7,16,22],[20.4,18.5,22],[15.2,18.5,22],[14.9,16,22],[15.4,14.2,22]],[8.6,8.4,2.8]],
 ['Bedroom 3','The third family bedroom, 14 × 14 ft.',[[14.9,16,22],[15.2,18.5,22],[20.6,18.8,22],[20.6,24,22],[18,24,22],[16.4,24,22]],[9,32,2.4]],
 ['Terrace and jhoola','The jhoola sits under its pergola, with a jali wall behind it for shade and breeze. A 4 ft safety wall runs all around.',[[18,24,22],[20.6,24,22],[20.6,18.6,22],[28,18.4,22],[32,18.4,22],[37.6,19.4,22]],[33,10.6,2.8]],
-['Roof','Solar panels 8 ft up with shade below, water tanks underneath, and an open deck.',[[37,23,22],[34,24.1,22],[30.2,24.6,22],...up(22),[30.2,27,32.5],[29.6,23,32.5],[25.5,18.5,32.5]],[11,23,6.5]]
+['Roof','Solar panels 8 ft up with shade below, water tanks underneath, and an open deck.',[[37,23,22],[34,25.3,22],[30.2,25.4,22],...up(22),[30.2,27,32.5],[29.6,23,32.5],[25.5,18.5,32.5]],[11,23,6.5]]
 ];
 const plane=new T.Plane(new T.Vector3(0,-1,0),0),st={fl:'all',night:false,names:true,cams:false};
 const order=['g','f','s','r'];
