@@ -139,7 +139,7 @@ B(g,28,4.7,41.3,5.3,z,z+4,m.wall);B(g,40.7,5,41.3,35.3,z,z+4,m.wall);B(g,32.3,34
 for(const[x,y]of[[29.9,7.7],[37.3,7.7],[29.9,15.3],[37.3,15.3]])B(g,x-.2,y-.2,x+.2,y+.2,z,z+8.6,m.wood);for(const y of[7.7,15.3])B(g,29.3,y-.2,37.9,y+.2,z+8.6,z+9.1,m.wood);for(let x=29.8;x<38;x+=.95)B(g,x-.1,7,x+.1,16,z+9.1,z+9.4,m.wood);
 B(g,30,11.3,37.2,11.7,z+8.6,z+9.1,m.wood);
 {const W=12.4,H=5,sh=new T.Shape([[0,0],[W,0],[W,H],[0,H]].map(q=>new T.Vector2(...q)));for(let i=0;i<24;i++)for(let j=0;j<9;j++){const x=.45+i*.5,y=.5+j*.5,k=.19;sh.holes.push(new T.Path([[x-k,y],[x,y-k],[x+k,y],[x,y+k]].map(q=>new T.Vector2(...q))))}
-const o=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.25,bevelEnabled:false}),m.sand);o.position.set(X(28.3),z+4,Z(4.88));add(g,o);B(g,28.2,4.75,40.9,5.25,z+9,z+9.25,m.wood);for(const x of[28.3,40.7])B(g,x-.15,4.8,x+.15,5.2,z+4,z+9,m.wood)}
+const o=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.25,bevelEnabled:false}),m.sand);o.position.set(X(28.3),z+4,Z(4.88));add(g,o);B(g,28.2,4.75,40.9,5.25,z+9,z+9.25,m.wood);for(const x of[28.3,40.7])B(g,x-.15,4.8,x+.15,5.2,z+4,z+9,m.wood);const o2=o.clone();o2.rotation.y=-Math.PI/2;o2.position.set(X(41.12),z+4,Z(5.1));add(g,o2);B(g,40.75,5.25,41.25,17.65,z+9,z+9.25,m.wood);B(g,40.8,17.35,41.2,17.65,z+4,z+9,m.wood)}
 swing=new T.Group;swing.position.set(0,z+8.6,Z(11.5));g.add(swing);const sb=(x1,y1,x2,y2,a,b,mt)=>{const o=B(swing,x1,y1,x2,y2,a,b,mt);o.position.z-=Z(11.5);return o};
 sb(31,10.4,36.2,12.6,-7,-6.7,m.wood);sb(31,10.4,36.2,12.6,-6.7,-6.3,m.earth);sb(31,10.3,36.2,10.5,-6.7,-4.6,m.wood);for(const x of[31.1,36.1])for(const y of[10.6,12.4])sb(x-.05,y-.05,x+.05,y+.05,-6.7,0,m.dark);
 for(const y of[27.2,30.9]){B(g,32.8,y,36.6,y+3,z,z+1.4,m.wood);for(let i=0;i<4;i++){const o=new T.Mesh(new T.IcosahedronGeometry(.65,0),i%2?m.leaf:m.leaf2);o.position.set(X(33.4+i*.9),z+1.8,Z(y+1+(i%2)));add(g,o)}}}
@@ -196,7 +196,7 @@ const S=[
 ['Your tech room','Work desk under the north window, electronics bench on the east wall, parts shelf on the left.',[[20.7,17.6,22],[20.7,16,22],[20.4,14.4,22]],[25,7,3.2]],
 ['Gym or media room','14 × 11 ft, with a mirror wall and TV.',[[20.7,16,22],[20.4,18.5,22],[15.2,18.5,22],[14.9,16,22],[15.4,14.2,22]],[8.6,8.4,2.8]],
 ['Bedroom 3','The third family bedroom, 14 × 14 ft.',[[14.9,16,22],[15.2,18.5,22],[20.6,18.8,22],[20.6,24,22],[18,24,22],[16.4,24,22]],[9,32,2.4]],
-['Terrace and jhoola','The jhoola sits under its pergola, with a jali wall behind it for shade and breeze. A 4 ft safety wall runs all around.',[[18,24,22],[20.6,24,22],[20.6,18.6,22],[28,18.4,22],[32,18.4,22],[37.6,19.4,22]],[33,10.6,2.8]],
+['Terrace and jhoola','The jhoola sits under its pergola, with jali walls behind it and on its open east side for shade, privacy and breeze. A 4 ft safety wall runs all around.',[[18,24,22],[20.6,24,22],[20.6,18.6,22],[28,18.4,22],[32,18.4,22],[32.6,19.4,22]],[36.6,9.5,3.4]],
 ['Roof','Solar panels 8 ft up with shade below, water tanks underneath, and an open deck.',[[37,23,22],[34,25.3,22],[30.2,25.4,22],...up(22),[30.2,27,32.5],[29.6,23,32.5],[25.5,18.5,32.5]],[11,23,6.5]]
 ];
 const plane=new T.Plane(new T.Vector3(0,-1,0),0),st={fl:'all',night:false,names:true,cams:false};
