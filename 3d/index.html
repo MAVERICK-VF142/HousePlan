@@ -24,12 +24,19 @@ button:focus-visible{outline:3px solid #0d6f92;outline-offset:2px}
 #tour[hidden]{display:none}#tour h2{font-size:19px;margin:0;line-height:1.2}#tour p{margin:4px 0 10px;font-size:15px}#tour div{display:flex;flex-wrap:wrap;gap:6px}
 #tour select{font:inherit;font-size:16px;min-height:44px;flex:1 1 150px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 8px}
 .go{background:var(--on);border-color:var(--on);color:#fff}
+#real{position:absolute;inset:0;background:#15191b;overflow:hidden}#real[hidden]{display:none}
+#real>div:last-child{position:absolute;left:12px;right:12px;bottom:12px;max-width:600px;margin:auto;background:var(--bg);color:var(--ink);border-radius:10px;padding:12px 14px}
+#real h2{font-size:19px;margin:0;line-height:1.2}#real p{margin:4px 0 10px;font-size:15px}#real .row{display:flex;flex-wrap:wrap;gap:6px}
+#real select{font:inherit;font-size:16px;min-height:44px;flex:1 1 150px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 8px}
+#rl button{position:absolute;left:0;top:0;min-height:44px;padding:0 14px;background:#17201f;color:#fff;border-color:#fff;border-radius:22px;white-space:nowrap}
+#rw{position:absolute;left:0;right:0;top:14px;text-align:center;pointer-events:none}#rw span{background:#17201f;color:#fff;border-radius:6px;padding:6px 12px;font-size:15px}#rw[hidden]{display:none}
+body.r footer,body.r header p,body.r #tags{display:none}
 body.t footer,body.t header p{display:none}
 @media(max-width:600px){button{padding:0 10px;font-size:14px}footer{gap:6px 12px}}
 </style></head><body>
 <header><h1>Smart family home in 3D</h1><p>Drag to turn, scroll or pinch to zoom. Pick a floor to look inside. <a href="../index.html">Floor plans</a></p></header>
-<div id="view"><div id="msg">Loading the 3D model…</div><div id="tags"></div><section id="tour" hidden aria-live="polite"><h2 id="tt"></h2><p id="tx"></p><div><button id="tb" type="button">Back</button><button id="tp" type="button">Pause</button><button id="tn" type="button" class="go">Next</button><select id="ts" aria-label="Go to a room"></select><button id="te" type="button">Exit</button></div></section></div>
-<footer><div><button id="start" type="button" class="go">Walk through the house</button></div><div id="floors" role="group" aria-label="Floor"></div><div id="views" role="group" aria-label="Viewpoint"></div><div id="opts" role="group" aria-label="Show"></div></footer>
+<div id="view"><div id="msg">Loading the 3D model…</div><div id="tags"></div><section id="tour" hidden aria-live="polite"><h2 id="tt"></h2><p id="tx"></p><div><button id="tb" type="button">Back</button><button id="tp" type="button">Pause</button><button id="tn" type="button" class="go">Next</button><select id="ts" aria-label="Go to a room"></select><button id="te" type="button">Exit</button></div></section><section id="real" hidden aria-label="Realistic view"><canvas id="rc"></canvas><div id="rl"></div><div id="rw" role="status"><span></span></div><div><h2 id="rt" aria-live="polite"></h2><p id="rx"></p><div class="row"><button id="rb" type="button">Back</button><button id="rn" type="button" class="go">Next</button><select id="rs" aria-label="Go to a room"></select><button id="re" type="button">Exit</button></div></div></section></div>
+<footer><div><button id="real-start" type="button" class="go">Realistic view</button><button id="start" type="button">Walk through the model</button></div><div id="floors" role="group" aria-label="Floor"></div><div id="views" role="group" aria-label="Viewpoint"></div><div id="opts" role="group" aria-label="Show"></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>{
@@ -268,11 +275,91 @@ for(const k of['pointerup','pointercancel'])cv.addEventListener(k,()=>{if(tour)t
 addEventListener('keydown',e=>{if(!tour||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')$('tn').onclick();else if(e.key==='ArrowLeft')$('tb').onclick();else if(e.key==='Escape')$('te').onclick()});
 const hash=()=>{const k=location.hash.slice(1);if(k==='tour')return enter();if(tour)leave();st.fl=FL[k]||'all';apply(1,1)};addEventListener('hashchange',hash);hash();
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,v=new T.Vector3();
-let prev=0;const tick=t=>{requestAnimationFrame(tick);const dt=Math.min(.06,(t-prev)/1000);prev=t;if(tour)step(dt);if(go){cam.position.lerp(go.a,.09);ctl.target.lerp(go.b,.09);if(cam.position.distanceTo(go.a)<.3)go=null}
+let prev=0;const tick=t=>{requestAnimationFrame(tick);if(document.body.classList.contains('r'))return;const dt=Math.min(.06,(t-prev)/1000);prev=t;if(tour)step(dt);if(go){cam.position.lerp(go.a,.09);ctl.target.lerp(go.b,.09);if(cam.position.distanceTo(go.a)<.3)go=null}
 if(!still)swing.rotation.x=Math.sin(t/900)*.09;if(!tour)ctl.update();ren.render(scene,cam);
 const w=view.clientWidth,h=view.clientHeight,el=$('tags').children,used=[];
 tags.forEach(([,x,y,z],i)=>{v.set(x,y,z).project(cam);const e=el[i],px=(v.x+1)*w/2,py=(1-v.y)*h/2,ew=(e._w=e._w||e.offsetWidth)/2;
 const hit=v.z>1||used.some(u=>Math.abs(u[0]-px)<u[2]+ew&&Math.abs(u[1]-py)<20);e.style.visibility=hit?'hidden':'visible';if(!hit)used.push([px,py,ew]);e.style.transform=`translate(${px-ew}px,${py-10}px)`})};
 requestAnimationFrame(tick);$('msg').remove()};
 try{start()}catch(e){$('msg').textContent='The 3D view could not start in this browser. Try Chrome or Edge with graphics acceleration turned on.';console.error(e)}
+}</script>
+<script>{
+// Realistic view: one ray-traced 360 degree picture per room, in rooms/<key>.jpg
+// key, title, text, start direction (0 to 1 round the picture), start tilt, plan position, linked rooms
+const R=[["street","From the street","Teak screen in front of the stair, balconies, and solar on top.",0.4583,0.195,[35,63,5.6],
+["aerial","garden"]],
+["aerial","From above","The whole plot: house, garden, two car bays, terrace and solar roof.",0.3919,-0.277,[72,74,33],
+["street","garden","roof"]],
+["garden","Garden and cars","White Chevrolet Sail and matt grey VW Virtus, with the garden beside them.",0.9698,-0.241,[47.4,21.6,5.5],
+["street","rliving","lobby"]],
+["rliving","Rental: living room","The tenant’s own living room, with split AC, fan and cove lighting.",0.4134,-0.232,[35.6,14.6,6.1],
+["garden","rkitchen","rbed2"]],
+["rkitchen","Rental: kitchen","Hob with chimney, sink under the window, microwave and fridge.",0.4533,-0.265,[23.6,10.8,6.1],
+["rliving","rbed2"]],
+["rbed","Rental: bedroom 1","AC, fan, wardrobe, TV and warm cove light.",0.0838,-0.246,[14.6,24.4,6.1],
+["rliving","rbed2"]],
+["rbed2","Rental: bedroom 2","The smaller rental bedroom, with AC and wardrobe.",0.3779,-0.264,[12.4,13.6,6.1],
+["rkitchen","rbed"]],
+["lobby","Family lobby","Your own entrance. The power and network room is on the south side.",0.037,-0.216,[36.4,23.7,6.1],
+["garden","living"]],
+["living","Living and dining","TV wall in walnut, sofa, dining for six under brass pendants, AC and cove light.",0.4917,-0.192,[29.4,13.7,16.6],
+["kitchen","puja","ebalcony","study","master","bed2"]],
+["kitchen","Family kitchen","Fridge right inside the door, hob with chimney, oven, sink and water purifier.",0.7931,-0.335,[36.4,29.4,16.6],
+["living","ebalcony"]],
+["puja","Puja room","Marble platform, brass lamps and a soft golden light, in the northeast corner.",0.5096,-0.294,[38.3,8.9,16.5],
+["living"]],
+["ebalcony","East balcony","Morning tea above the garden.",0.5962,-0.539,[43.2,16.4,16.6],
+["living","garden"]],
+["study","Study","Walnut desk, bookshelves and AC.",0.4865,-0.216,[21.7,11.4,16.6],
+["living","bed2"]],
+["bed2","Bedroom 2","Bed, study desk, wardrobe, AC and fan.",0.375,-0.268,[12.4,13.4,16.6],
+["study","living"]],
+["master","Master bedroom","King bed, sitting corner, TV, AC, and doors to the wardrobe and south balcony.",0.0709,-0.232,[15.2,24.2,16.6],
+["mbath","living"]],
+["mbath","Master bathroom","Glass shower, vanity with lit mirror, wall-hung WC and geyser.",0.3457,-0.34,[9.5,19.4,16.6],
+["master"]],
+["arrive","Arriving on the second floor","One clean wall meets you at the top of the stairs, with a hidden store cupboard. No laundry in sight.",0.31,-0.097,[30.2,25.6,27.1],
+["laundry","bed3","jhoola","living"]],
+["laundry","Hidden laundry","Washer and sink behind folding walnut doors on the inner hall, close to the terrace.",0.9655,-0.389,[24.4,17.6,27.1],
+["tech","gym","arrive","jhoola"]],
+["tech","Tech room","WFH desk with two screens, and an electronics bench with scope, supply and soldering station.",0.5588,-0.25,[22.2,13.2,27.1],
+["laundry","gym"]],
+["gym","Gym or media room","Treadmill, bench press, dumbbells and a mirror wall, with AC.",0.3524,-0.257,[14.4,12.8,27.1],
+["tech","laundry"]],
+["bed3","Bedroom 3","The third family bedroom, with AC, fan, TV and wardrobe.",0.0838,-0.246,[14.6,24.4,27.1],
+["arrive","laundry"]],
+["jhoola","Jhoola terrace","Teak jhoola under a clear glass roof, with flowering creepers on both jali walls.",0.5538,-0.093,[32.4,18.6,27.1],
+["laundry","arrive","roof"]],
+["roof","Roof","Solar panels with shade below, water tanks and an open deck.",0.2907,0.129,[25.4,20.5,37.7],
+["jhoola","aerial"]]];
+const groups=[["Outside","street aerial garden"],["Ground floor","rliving rkitchen rbed rbed2 lobby"],["First floor","living kitchen puja ebalcony study bed2 master mbath"],["Second floor","arrive laundry tech gym bed3 jhoola"],["Top","roof"]];
+const $=i=>document.getElementById(i),box=$('real'),cv=$('rc'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,by=k=>R.findIndex(r=>r[0]===k);
+let gl,U,cur=-1,yaw=0,tilt=0,fov=1.4,ready=false,moved=false,pts=new Map,pinch=0,links=[],prev=0,want=0;
+const setup=()=>{gl=cv.getContext('webgl2',{antialias:false});if(!gl)return false;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();
+ gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nout vec2 q;void main(){vec2 a=vec2((gl_VertexID<<1)&2,gl_VertexID&2);q=a*2.-1.;gl_Position=vec4(q,0,1);}'));
+ gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;in vec2 q;out vec4 c;uniform sampler2D t;uniform vec4 v;void main(){vec3 d=normalize(vec3(q.x*v.z*v.w,q.y*v.z,-1.));float a=cos(v.y),b=sin(v.y);d=vec3(d.x,d.y*a-d.z*b,d.y*b+d.z*a);c=textureLod(t,vec2((atan(d.x,-d.z)+v.x)/6.2831853+.5,.5-asin(clamp(d.y,-1.,1.))/3.1415927),0.);}'));
+ gl.linkProgram(p);gl.useProgram(p);U=gl.getUniformLocation(p,'v');const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return true};
+const say=t=>{$('rw').hidden=!t;$('rw').firstChild.textContent=t};
+const show=i=>{if(!gl&&!setup()){box.hidden=false;say('The realistic view could not start in this browser.');return}
+ const r=R[i],id=++want;cur=i;box.hidden=false;document.body.classList.add('r');history.replaceState(null,'','#real-'+r[0]);
+ $('rt').textContent=r[1];$('rx').textContent=r[2];$('rs').value=r[0];$('rb').disabled=i===0;$('rn').disabled=i===R.length-1;say('Loading '+r[1]+'…');$('rl').replaceChildren();links=[];
+ const im=new Image;im.onload=()=>{if(id!==want)return;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);yaw=(r[3]-.5)*2*Math.PI;tilt=r[4]*.6;moved=false;ready=true;say('');
+  links=r[6].map(k=>{const o=R[by(k)],dx=o[5][0]-r[5][0],dy=o[5][1]-r[5][1],b=document.createElement('button');b.type='button';b.textContent=o[1];b.onclick=()=>show(by(k));$('rl').append(b);return[b,Math.atan2(dx,-dy),Math.max(-.5,Math.min(.6,Math.atan2(o[5][2]-r[5][2],Math.hypot(dx,dy))))]});
+  if(i+1<R.length)new Image().src='rooms/'+R[i+1][0]+'.jpg'};
+ im.onerror=()=>{if(id===want)say('This picture did not load. Check the connection and pick the room again.')};im.src='rooms/'+r[0]+'.jpg'};
+const hide=()=>{want++;cur=-1;box.hidden=true;document.body.classList.remove('r');history.replaceState(null,'','#whole');dispatchEvent(new HashChangeEvent('hashchange'))};
+const draw=t=>{requestAnimationFrame(draw);const dt=Math.min(.05,(t-prev)/1000);prev=t;if(cur<0||!ready)return;if(!moved&&!calm)yaw+=dt*.05;
+ const w=box.clientWidth,h=box.clientHeight,k=Math.min(devicePixelRatio,2),W=Math.round(w*k),H=Math.round(h*k);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,W,H);
+ const f=Math.tan(fov/2);gl.uniform4f(U,yaw,tilt,f,w/h);gl.drawArrays(gl.TRIANGLES,0,3);
+ const used=[];for(const[b,a,e]of links){const ce=Math.cos(e),x=Math.sin(a-yaw)*ce,z=-Math.cos(a-yaw)*ce,y=Math.sin(e),c=Math.cos(tilt),s=Math.sin(tilt),Y=y*c+z*s,Z=-y*s+z*c,bw=b.offsetWidth;let px=w/2+x/-Z/f*h/2-bw/2,py=h/2-Y/-Z/f*h/2-22;const off=Z>-.1||px<-bw*.4||px>w-bw*.6||py<4||py>h-190;if(!off)for(let n=0;n<4&&used.some(u=>Math.abs(u[1]-py)<48&&px<u[0]+u[2]+6&&px+bw+6>u[0]);n++)py-=50;b.style.visibility=off?'hidden':'visible';if(!off)used.push([px,py,bw]);b.style.transform=`translate(${px}px,${py}px)`}};
+$('rs').replaceChildren(...groups.map(([n,k])=>{const g=document.createElement('optgroup');g.label=n;g.append(...k.split(' ').map(x=>new Option(R[by(x)][1],x)));return g}));
+$('real-start').onclick=()=>show(by('living'));$('rs').onchange=e=>show(by(e.target.value));$('rb').onclick=()=>cur>0&&show(cur-1);$('rn').onclick=()=>cur<R.length-1&&show(cur+1);$('re').onclick=hide;
+const zoom=k=>{fov=Math.max(.5,Math.min(1.7,fov*k));moved=true};
+cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);moved=true;pinch=0});
+cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===1){const k=fov/box.clientHeight;yaw-=(e.clientX-p[0])*k;tilt=Math.max(-1.4,Math.min(1.4,tilt+(e.clientY-p[1])*k))}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/d);pinch=d}});
+for(const k of['pointerup','pointercancel'])cv.addEventListener(k,e=>{pts.delete(e.pointerId);pinch=0});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
+addEventListener('keydown',e=>{if(cur<0||e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft'){yaw-=.15;moved=true}else if(e.key==='ArrowRight'){yaw+=.15;moved=true}else if(e.key==='ArrowUp'){tilt=Math.min(1.4,tilt+.1);moved=true}else if(e.key==='ArrowDown'){tilt=Math.max(-1.4,tilt-.1);moved=true}else if(e.key==='Escape')hide()});
+const route=()=>{const m=/^#real(?:-(\w+))?$/.exec(location.hash);if(m)show(Math.max(0,m[1]?by(m[1]):by('living')));else if(cur>=0){want++;cur=-1;box.hidden=true;document.body.classList.remove('r')}};addEventListener('hashchange',route);route();requestAnimationFrame(draw);
 }</script></body></html>
