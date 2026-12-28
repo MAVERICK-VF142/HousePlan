@@ -51,7 +51,7 @@ const hemi=new T.HemisphereLight(0xffffff,0x9a8f80,.62),sun=new T.DirectionalLig
 sun.position.set(55,90,70);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.12;
 Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:10,far:260});scene.add(hemi,sun);
 const lin=c=>new T.Color(c).convertSRGBToLinear(),M=(c,o={})=>new T.MeshLambertMaterial({clipShadows:true,...o,color:lin(c)});
-const m={wall:M(0xf6f5f1),grey:M(0xb9c0be),inner:M(0xe9e7e1),slab:M(0xd4d6d2),tile:M(0xd9cdbb),rent:M(0xe6c4b2),wet:M(0xa9cbd6),deck:M(0xb98d68),glass:M(0x8fc4d6,{transparent:true,opacity:.45}),win:M(0x7fb2c4,{transparent:true,opacity:.75}),wood:M(0x9a5a33),dark:M(0x33403f),earth:M(0xa8402a),pv:M(0x1c3f66),frame:M(0x9aa5a8),grass:M(0x7fae62),leaf:M(0x4f8a48),leaf2:M(0x6aa455),trunk:M(0x6b4630),road:M(0x5b6264),pave:M(0xc4c3bb),soil:M(0x9c8a6c),white:M(0xffffff),fab:M(0x5f8496),bed:M(0xf0ece3),steel:M(0xaab3b5),tank:M(0x2f3a40),lamp:M(0xffe3a8,{emissive:0x000000}),red:M(0xb3311a),oak:M(0xb98a5c),rug:M(0x9c4a38),rug2:M(0x4f7180),tv:M(0x14191c),green:M(0x5d7f6b),sand:M(0xd8b48a),gold:M(0xd9a441),bulb:new T.MeshBasicMaterial({color:0xfff1cf}),ceil:M(0xfbfaf6)};
+const m={bk0:M(0x3f6488),bk1:M(0x1f3f74),bk2:M(0x1c4fbd),bk3:M(0x17386e),wall:M(0xf6f5f1),grey:M(0xb9c0be),inner:M(0xe9e7e1),slab:M(0xd4d6d2),tile:M(0xd9cdbb),rent:M(0xe6c4b2),wet:M(0xa9cbd6),deck:M(0xb98d68),glass:M(0x8fc4d6,{transparent:true,opacity:.45}),win:M(0x7fb2c4,{transparent:true,opacity:.75}),wood:M(0x9a5a33),dark:M(0x33403f),earth:M(0xa8402a),pv:M(0x1c3f66),frame:M(0x9aa5a8),grass:M(0x7fae62),leaf:M(0x4f8a48),leaf2:M(0x6aa455),trunk:M(0x6b4630),road:M(0x5b6264),pave:M(0xc4c3bb),soil:M(0x9c8a6c),white:M(0xffffff),fab:M(0x5f8496),bed:M(0xf0ece3),steel:M(0xaab3b5),tank:M(0x2f3a40),lamp:M(0xffe3a8,{emissive:0x000000}),red:M(0xb3311a),oak:M(0xb98a5c),rug:M(0x9c4a38),rug2:M(0x4f7180),tv:M(0x14191c),green:M(0x5d7f6b),sand:M(0xd8b48a),gold:M(0xd9a441),bulb:new T.MeshBasicMaterial({color:0xfff1cf}),ceil:M(0xfbfaf6)};
 const tex=(a,b)=>{const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');q.fillStyle=a;q.fillRect(0,0,128,128);q.strokeStyle=b;q.lineWidth=3;q.strokeRect(0,0,128,128);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(.5,.5);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
 const tileT=M(0xffffff,{map:tex('#e2d8c8','#c9bca8')}),rentT=M(0xffffff,{map:tex('#ead0c0','#d2b3a0')}),shut=[],open=[];
 const G={site:new T.Group,g:new T.Group,f:new T.Group,s:new T.Group,r:new T.Group,trees:new T.Group,cams:new T.Group};
@@ -182,7 +182,7 @@ const w=(a,b,c,d)=>{B(g,a,b,c,d,0,5,m.wall);B(g,a-.15,b-.15,c+.15,d+.15,5,5.25,m
 for(let x=36.2;x<40.7;x+=.55)shut.push(B(g,x,44.6,x+.3,44.8,.4,4.8,m.wood));for(let y=40.2;y<44.5;y+=.55)open.push(B(g,36.3,y,36.5,y+.3,.4,4.8,m.wood));for(let x=42;x<56.2;x+=.55)B(g,x,44.6,x+.3,44.8,.4,4.8,m.wood);shut.push(B(g,36.1,44.6,40.7,44.85,4.8,5,m.dark));B(g,41.9,44.6,56.3,44.85,4.8,5,m.dark);
 const car=(x,y,mt)=>{const s=B(g,x,y,x+5.8,y+14,.9,3,mt);B(g,x+.4,y+3.8,x+5.4,y+11.6,3,4.7,m.dark);B(g,x+.5,y+4.4,x+5.3,y+11,4.7,4.9,mt);for(const a of[x+.1,x+5.7])for(const b of[y+2.7,y+11]){const o=new T.Mesh(new T.CylinderGeometry(1.05,1.05,.7,18),m.dark);o.rotation.z=Math.PI/2;o.position.set(X(a),1.1,Z(b));add(g,o)}B(g,x+.4,y+13.95,x+1.5,y+14.08,2,2.5,m.red);B(g,x+4.3,y+13.95,x+5.4,y+14.08,2,2.5,m.red)};
 car(43,28,m.white);car(50,28,m.steel);
-for(let i=0;i<4;i++){const x=7.5+i*3;for(const y of[38.7,42.9]){const o=new T.Mesh(new T.TorusGeometry(.85,.18,8,18),m.dark);o.rotation.y=Math.PI/2;o.position.set(X(x),1.1,Z(y));add(g,o)}B(g,x-.3,39.4,x+.3,42.3,1.2,2.2,i%2?m.earth:m.fab);B(g,x-.25,40.8,x+.25,43,2.2,2.6,m.dark);B(g,x-1,39.2,x+1,39.35,3,3.15,m.dark)}
+for(let i=0;i<4;i++){const x=7.5+i*3;for(const y of[38.7,42.9]){const o=new T.Mesh(new T.TorusGeometry(.85,.18,8,18),m.dark);o.rotation.y=Math.PI/2;o.position.set(X(x),1.1,Z(y));add(g,o)}B(g,x-.3,39.4,x+.3,42.3,1.2,2.2,m['bk'+i]);B(g,x-.25,40.8,x+.25,43,2.2,2.6,m.dark);B(g,x-1,39.2,x+1,39.35,3,3.15,m.dark)}
 B(g,49.5,4,53,7.5,.3,.42,m.steel);cyl(g,54.8,13.4,.7,.3,1.6,m.fab);B(g,51,20,56,25.4,.3,.4,m.slab);
 const tree=(x,y,s)=>{const t=G.trees;cyl(t,x,y,.35*s,0,8*s,m.trunk);for(const[a,b,c,r,q]of[[0,10,0,3.4,m.leaf],[1.7,11.5,1,2.5,m.leaf2],[-1.6,11.3,-.8,2.6,m.leaf2]]){const o=new T.Mesh(new T.IcosahedronGeometry(r*s,1),q);o.position.set(X(x)+a*s,b*s,Z(y)+c*s);add(t,o)}};
 tree(47,8,.75);for(const a of[[-14,12,1.3],[-20,34,1],[72,10,1.4],[80,32,1.1],[20,-14,1.5],[48,-20,1.2],[-8,-12,1]])tree(...a);
@@ -287,11 +287,13 @@ try{start()}catch(e){$('msg').textContent='The 3D view could not start in this b
 // Realistic view: one ray-traced 360 degree picture per room, in rooms/<key>.jpg
 // key, title, text, start direction (0 to 1 round the picture), start tilt, plan position, linked rooms
 const R=[["street","From the street","Teak screen in front of the stair, balconies, and solar on top.",0.4583,0.195,[35,63,5.6],
-["aerial","garden"]],
+["aerial","garden","bikes"]],
 ["aerial","From above","The whole plot: house, garden, two car bays, terrace and solar roof.",0.3919,-0.277,[72,74,33],
 ["street","garden","roof"]],
 ["garden","Garden and cars","White Chevrolet Sail and matt grey VW Virtus, with the garden beside them.",0.9698,-0.241,[47.4,21.6,5.5],
-["street","rliving","lobby"]],
+["street","bikes","rliving","lobby"]],
+["bikes","The four bikes","Continental GT 750, Xtreme 125R, Activa 3G and Ather Rizta, inside the front wall.",0.0944,-0.524,[15.7,36.7,4.8],
+["garden","street"]],
 ["rliving","Rental: living room","The tenant’s own living room, with split AC, fan and cove lighting.",0.4134,-0.232,[35.6,14.6,6.1],
 ["garden","rkitchen","rbed2"]],
 ["rkitchen","Rental: kitchen","Hob with chimney, sink under the window, microwave and fridge.",0.4533,-0.265,[23.6,10.8,6.1],
@@ -332,7 +334,7 @@ const R=[["street","From the street","Teak screen in front of the stair, balconi
 ["laundry","arrive","roof"]],
 ["roof","Roof","Solar panels with shade below, water tanks and an open deck.",0.2907,0.129,[25.4,20.5,37.7],
 ["jhoola","aerial"]]];
-const groups=[["Outside","street aerial garden"],["Ground floor","rliving rkitchen rbed rbed2 lobby"],["First floor","living kitchen puja ebalcony study bed2 master mbath"],["Second floor","arrive laundry tech gym bed3 jhoola"],["Top","roof"]];
+const groups=[["Outside","street aerial garden bikes"],["Ground floor","rliving rkitchen rbed rbed2 lobby"],["First floor","living kitchen puja ebalcony study bed2 master mbath"],["Second floor","arrive laundry tech gym bed3 jhoola"],["Top","roof"]];
 const $=i=>document.getElementById(i),box=$('real'),cv=$('rc'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,by=k=>R.findIndex(r=>r[0]===k);
 let gl,U,cur=-1,yaw=0,tilt=0,fov=1.4,ready=false,moved=false,pts=new Map,pinch=0,links=[],prev=0,want=0;
 const setup=()=>{gl=cv.getContext('webgl2',{antialias:false});if(!gl)return false;
