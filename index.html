@@ -29,7 +29,7 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px}
 @media(max-width:860px){.two,.three{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header class="hero"><div class="in"><h1>One floor to rent, two floors that run themselves</h1>
-<p>A separate 2-bedroom rental below. Your family home above, with an east-facing door, a garden, a terrace jhoola, solar, stored rain and its own AI brain.</p><p><a class="go" href="3d/index.html">Open the 3D view</a> <a class="go" href="3d/index.html#tour">Walk through the house</a></p></div>
+<p>A separate 2-bedroom rental below. Your family home above, with an east-facing door, a garden, a terrace jhoola, solar, stored rain and its own AI brain.</p><p><a class="go" href="3d/index.html">Open the 3D model</a> <a class="go" href="3d/index.html#tour">Walk through the house</a></p></div>
 <svg id="front" viewBox="0 -4 114 51" role="img" aria-label="Street view of the three-storey house"></svg></header>
 
 <main id="main">
@@ -43,7 +43,7 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px}
 <p>The stair opens into a wide hall that flows into the living room. Kitchen in the southeast, puja in the northeast, master bedroom in the southwest, and a long balcony over the garden. The big fridge stands inside the kitchen, right beside the door, so it is one step in and out without crossing the cooking area.</p>
 <div class="scroll mid"><svg id="f" viewBox="1 3 48 37" role="img" aria-label="First floor plan"></svg></div></div></section>
 
-<section class="band"><div class="in two"><div><h2>Second floor: tech room and jhoola</h2><p>The stair opens into the hall, and both have a door to the terrace. The washing machine and a small sink sit in a niche beside the stair. Your tech room opens from the hall and gets soft north light. A third bedroom and a gym or media room fill the west side. A smooth 4 ft wall runs along every open edge. The jhoola and planters stand away from it, so they are harder to use as a step.</p>
+<section class="band"><div class="in two"><div><h2>Second floor: tech room and jhoola</h2><p>The stair opens into the hall, and both have a door to the terrace. When you come up, you face a clean art wall. The washing machine and sink are hidden behind it, with folding doors on the inner hall side. Your tech room opens from the hall and gets soft north light. A third bedroom and a gym or media room fill the west side. A smooth 4 ft wall runs along every open edge. Behind the jhoola, a jali wall rises above it to about 9 ft for shade and moving air. The jhoola and planters stand away from the edge, so they are harder to use as a step.</p>
 <div class="scroll mid"><svg id="s" viewBox="2 2 41 35" role="img" aria-label="Second floor plan"></svg></div></div>
 <div><h2>Roof: solar above, water below</h2><p>The stair comes all the way up, so you can walk out, sit in the shade under the panels, clean them and reach the tanks. Panels stand 8 ft high, and the same 4 ft wall runs along every edge.</p>
 <div class="scroll mid"><svg id="r" viewBox="2 2 41 35" role="img" aria-label="Roof plan"></svg></div></div></div></section>
@@ -147,7 +147,7 @@ $('f').innerHTML=build([
 [32,24,41,35,'room','Kitchen|9 × 11',35.6,30]
 ],[[24,13.3,24,26.7,'room'],[28.2,27,31.8,27,'room'],[32.2,27,40.8,27,'room']],
 [['v',41,16,4,-1],['v',36,6.6,2.6,-1],['h',20,13,2.6,-1],['h',15.6,13,2.5,-1],['v',15,13.2,2.5,-1],['v',18,22.5,3,-1],['h',12.4,21,2.4,1],['h',9.2,21,2.5,-1],['h',38.7,24,-3.2,-1],['h',5,35,4,-1]],
-[[26,5,34,5],[20,5,23,5],[16,5,18,5],[7,5,12,5],[4,8,4,9.8],[4,17.5,4,19.5],[4,24,4,27],[41,11,41,15],[41,27.8,41,32],[34,35,39,35],[41,6,41,9]],
+[[26,5,34,5],[20,5,23,5],[16,5,18,5],[7,5,12,5],[4,8,4,9.8],[4,17.5,4,19.5],[4,24,4,27],[41,11,41,15],[41,24.8,41,28],[34,35,39,35],[41,6,41,9]],
 bedS(9.5,28)+bedW(4.5,10.3)+sofa(26,5.6,7)+box(28.5,17.6,6,2.8)+[29.5,31.5,33.5].map(x=>box(x-.6,16.4,1.2,.9)+box(x-.6,20.7,1.2,.9)).join('')+box(38.9,24.4,1.8,10.2,0)+box(32.4,32.9,6.4,1.8,0)+app(32.3,24.5,2.6,3,'Big|fridge',.82)+stair())
 +T(20.6,18.2,'Hall',1.1)+T(19.8,31.4,'Stair',1)
 +`<text transform="translate(43.9 19) rotate(90)" font-size="1.15" font-weight="700" text-anchor="middle">East balcony · 5 × 17</text>`;
@@ -157,12 +157,12 @@ const swing=`<g>${R(29.8,7.6,7.8,8,'none','stroke="var(--earth)" stroke-width=".
 const wall=d=>`<path d="${d}" fill="none" stroke="var(--red)" stroke-width=".75"/>`;
 $('s').innerHTML=build([
 [4,5,41,35,'open',''],[4,5,18,16,'room','Gym or media|14 × 11',11,10.4],[18,5,28,16,'rent','Tech room|10 × 11',22.4,10.6],[4,16,12,21,'wet','Bath|8 × 5',8,18],[12,16,28,21,'room','Hall',20,18.8],
-[4,21,18,35,'room','Bedroom 3|14 × 14',10,24.2],[18,21,32,27,'room',''],[23,21,28,23.6,'core','Laundry|5 × 2.5',25.5,25,.95],[18,27,32,35,'core','']
-],[[18.2,21,22.8,21,'room'],[28.2,27,31.8,27,'room'],[23,23.6,28,23.6,'core']],
+[4,21,18,35,'room','Bedroom 3|14 × 14',10,24.2],[18,21,32,27,'room',''],[23,21,28,23.6,'core','Laundry|5 × 2.5',25.5,18.3,.95],[18,27,32,35,'core','']
+],[[18.2,21,22.8,21,'room'],[28.2,27,31.8,27,'room'],[23.4,21,27.6,21,'core']],
 [['v',32,22.5,3.2,1],['v',28,16.8,3.2,1],['h',13.5,16,2.8,-1],['h',19.2,16,3,-1],['v',12,17,2.5,-1],['v',18,22.5,3,-1]],
 [[7,5,15,5],[4,8,4,13],[4,17.5,4,19.5],[4,24,4,29],[8,35,14,35],[20,5,26,5],[28,7,28,12]],
-box(18.3,5.3,9.4,2.2,0)+box(25.5,7.5,2.2,8.1,0)+box(21.6,7.9,1.8,1.3,.4)+box(23.8,12,1.4,1.6,.4)+bedS(8,28)+washer(23.4,21.3)+box(25.9,21.3,1.8,1.6)+box(26.2,21.6,1.2,1)+stair())
-+swing+T(36.4,20.6,'Open|terrace')+wall('M28.3 5H41V35H32.3')+T(34.6,4,'4 ft child-safe wall',1.1,'var(--red)')+R(32.5,26.2,4.6,7.8,'var(--open)','stroke="var(--furn)" stroke-width=".2"')+[27.4,33].map(y=>line(33,y,36.6,y,'var(--furn)',.5)).join('')+T(34.8,30,'Kitchen|garden',1)+T(19.8,31.4,'Stair',1)+cam(8,29.2,20.2,-35);
+box(18.3,5.3,9.4,2.2,0)+box(25.5,7.5,2.2,8.1,0)+box(21.6,7.9,1.8,1.3,.4)+box(23.8,12,1.4,1.6,.4)+bedS(8,28)+washer(23.4,21.3)+box(25.9,21.3,1.8,1.6)+box(26.2,21.6,1.2,1)+`<path d="M23.4 21L24 19.9L24.6 21M27.6 21L27 19.9L26.4 21" fill="none" stroke="var(--ink)" stroke-width=".22"/>`+T(25.5,25,'Art wall',.95)+stair())
++swing+T(36.4,20.6,'Open|terrace')+wall('M28.3 5H41V35H32.3')+`<path d="M28.8 5.95H40.4" stroke="var(--ink)" stroke-width=".5" stroke-dasharray=".35 .25" fill="none"/>`+T(34.6,7.1,'Jali wall',.85)+T(34.6,4,'4 ft child-safe wall',1.1,'var(--red)')+R(32.5,26.2,4.6,7.8,'var(--open)','stroke="var(--furn)" stroke-width=".2"')+[27.4,33].map(y=>line(33,y,36.6,y,'var(--furn)',.5)).join('')+T(34.8,30,'Kitchen|garden',1)+T(19.8,31.4,'Stair',1)+cam(8,29.2,20.2,-35);
 
 // Roof
 let pv='';for(let r=0;r<4;r++)for(let c=0;c<3;c++)pv+=R(5.3+c*3.85,5.5+r*7.3,3.7,7.1,'var(--pv)','stroke="#9db7cf" stroke-width=".15"');
