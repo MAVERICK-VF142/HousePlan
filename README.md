@@ -1,0 +1,12 @@
+# House plan
+
+Concept design for a three-storey smart family home with a self-contained rental floor.
+
+- `index.html`: floor plans, cameras, water, power and Vastu notes
+- `3d/index.html`: interactive 3D model (three.js, loaded from a CDN)
+
+Plain static files, with no build step. To deploy on Vercel, import the repo, choose the
+framework preset **Other**, and leave the build command and output directory empty.
+
+This is a concept, not a construction drawing. A survey, an architect and a structural
+engineer must confirm it before anything is built.

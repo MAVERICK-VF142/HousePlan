@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart family home plan</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15191b);--ink:light-dark(#17201f,#eef2f0);--mute:light-dark(#55605e,#a9b5b2);--sky:light-dark(#b9dde6,#0f2f3b);--earth:light-dark(#a8402a,#8c3623);--room:light-dark(#fff,#20272a);--rent:light-dark(#fbe3d9,#46291f);--core:light-dark(#dfe5e4,#323d40);--open:light-dark(#d9ead0,#24382a);--wet:light-dark(#d5ebf2,#1d3b47);--water:light-dark(#0d6f92,#6cc8e6);--red:light-dark(#b3311a,#ff9279);--line:light-dark(#cdd4d2,#3b4649);--furn:light-dark(#8d9997,#7d8b89);--pv:#1c3f66;--house:light-dark(#fff,#dfe5e4);--shade:light-dark(#d5dcdb,#a9b3b2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:500;margin:0 0 12px;max-width:18ch}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:500;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 4px}p{margin:0 0 12px;max-width:68ch}
+.hero{background:var(--sky);padding:clamp(28px,4vw,52px) 0 0}.hero .in{padding:0 max(5vw,16px);max-width:1360px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--earth);color:#fff;font-weight:500;text-decoration:none}.go:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.hero svg{display:block;width:100%;height:auto;margin-top:8px}
+.scroll{overflow-x:auto}.scroll svg{display:block;width:100%;height:auto}
+.big svg{min-width:780px}.mid svg{min-width:620px}.two .mid svg{min-width:490px}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif;fill:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+.earth{background:var(--earth);color:#fff}.earth b{display:block;font-size:clamp(32px,4vw,48px);line-height:1.1;font-weight:500}
+.layers{display:flex;flex-wrap:wrap;gap:8px 24px}.layers label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
+input{width:22px;height:22px;accent-color:#a8402a}input:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.note{color:var(--mute);font-size:15px}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+.nocam .cam,.nowat .wat{display:none}
+@media(max-width:860px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="hero"><div class="in"><h1>One floor to rent, two floors that run themselves</h1>
+<p>A separate 2-bedroom rental below. Your family home above, with an east-facing door, a garden, a terrace jhoola, solar, stored rain and its own AI brain.</p><p><a class="go" href="3d/index.html">Open the 3D view</a></p></div>
+<svg id="front" viewBox="0 -4 114 51" role="img" aria-label="Street view of the three-storey house"></svg></header>
+
+<main id="main">
+<section class="band"><div class="in"><h2>Ground floor: the rental and the plot</h2>
+<p>The rental has its own east door, kitchen, two bathrooms, electricity meter and water meter. Your family uses a different door that leads only to your lobby and stair.</p>
+<div class="layers"><label><input type="checkbox" id="lcam" checked>Show cameras</label><label><input type="checkbox" id="lwat" checked>Show water and drainage</label></div>
+<div class="scroll big"><svg id="g" viewBox="-1 -3 61 55" role="img" aria-label="Ground floor and site plan"></svg></div>
+<p class="note">All sizes in feet, measured to wall centres. Plot size is a satellite estimate. The top of each drawing points about 23° east of true north.</p></div></section>
+
+<section class="band" style="background:var(--core)"><div class="in"><h2>First floor: your main living floor</h2>
+<p>The stair opens into a wide hall that flows into the living room. Kitchen in the southeast, puja in the northeast, master bedroom in the southwest, and a long balcony over the garden. The big fridge stands inside the kitchen, right beside the door, so it is one step in and out without crossing the cooking area.</p>
+<div class="scroll mid"><svg id="f" viewBox="1 3 48 37" role="img" aria-label="First floor plan"></svg></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>Second floor: tech room and jhoola</h2><p>The stair opens into the hall, and both have a door to the terrace. The washing machine and a small sink sit in a niche beside the stair. Your tech room opens from the hall and gets soft north light. A third bedroom and a gym or media room fill the west side. A smooth 4 ft wall runs along every open edge. The jhoola and planters stand away from it, so they are harder to use as a step.</p>
+<div class="scroll mid"><svg id="s" viewBox="2 2 41 35" role="img" aria-label="Second floor plan"></svg></div></div>
+<div><h2>Roof: solar above, water below</h2><p>The stair comes all the way up, so you can walk out, sit in the shade under the panels, clean them and reach the tanks. Panels stand 8 ft high, and the same 4 ft wall runs along every edge.</p>
+<div class="scroll mid"><svg id="r" viewBox="2 2 41 35" role="img" aria-label="Roof plan"></svg></div></div></div></section>
+
+<section class="band" style="background:var(--rent)"><div class="in"><h2>Tech room: work desk and electronics bench</h2><div class="three">
+<div><h3>Desk side, north wall</h3><p>A 9 ft desk under the window, with soft daylight on your face for video calls, a blind for bright days, and two network cables to the network room.</p></div>
+<div><h3>Bench side, east wall</h3><p>An 8 ft bench with an anti-static mat, its own earthed circuit, plenty of sockets, bright task lights and a fan that pulls solder fumes outside.</p></div>
+<div><h3>Protection</h3><p>A small UPS, an AC point, a smoke alarm, a CO₂ extinguisher, a lockable door, and a fire-resistant box for lithium batteries.</p></div></div></div></section>
+
+<section class="band earth"><div class="in three">
+<div><b>6.6 kW solar</b>About 26 units on an average day, and less in the monsoon.</div>
+<div><b>10 kWh battery</b>Runs fridge, fans, lights, Wi-Fi and cameras for roughly 15 hours. ACs need the grid or a bigger battery.</div>
+<div><b>1.1 lakh litres of rain</b>Possible yearly catch from the 1,110 sq ft roof, at about 1,400 mm of rain and 80% collected.</div></div></section>
+
+<section class="band"><div class="in"><h2>What the house does by itself</h2><p>The brain is a small computer in the power and network room. It works inside the house, so it keeps going when the internet is down.</p>
+<div class="three" id="auto"></div></div></section>
+
+<section class="band" style="background:var(--core)"><div class="in two"><div><h2>Ten cameras around the house</h2><ol id="cams" style="padding-left:22px;margin:0"></ol></div>
+<div><h2>Rules that keep it safe</h2><ul>
+<li>The tenant gets separate internet. Their devices cannot reach your cameras or locks.</li>
+<li>The tenant gets a separate doorbell that only they can see.</li><li>No camera looks into the rental. Tell the tenant in the rent agreement about the outdoor ones.</li>
+<li>Every smart lock also has a metal key, and always opens from inside without power.</li>
+<li>Every light and fan keeps a normal wall switch.</li>
+<li>Terrace and roof doors have a high latch that adults can open and small children cannot reach. You get an alert if a door is left open.</li><li>Fence off the roof tanks and panel posts, so nobody can climb them near the wall.</li><li>Smoke and gas alarms work without the AI.</li>
+<li>Cameras record at home, with an encrypted copy of alerts kept elsewhere.</li></ul></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>Vastu: what fits and what bends</h2><p>These use the directions on the drawing. The plot is turned about 23° from true north, so take a compass reading and have a local Vastu expert confirm them.</p><ul>
+<li><b>Fits:</b> both main doors on the east, puja, borewell and water sump on the northeast side, family kitchen and power room in the southeast, master bedrooms in the southwest.</li>
+<li><b>Fits:</b> the west side is taller and heavier, and the northeast is open.</li>
+<li><b>Bends:</b> the road is on the south side, so the gates are at the southeast.</li>
+<li><b>Bends:</b> the rental kitchen is on the north side, because the family stair and power room take the southeast.</li></ul></div>
+<div><h2>Put in before the plaster</h2><ul>
+<li>Empty conduits from every room, gate and roof corner to the network room.</li>
+<li>Network cable to each camera, Wi-Fi point and door panel.</li>
+<li>Neutral wire in every switch box.</li>
+
+<li>Roof frame anchors for solar, and a beam designed for the jhoola.</li>
+<li>Separate pipes for drinking water, rainwater and waste water.</li>
+<li>Lightning protection and proper earthing.</li><li>Drill the borewell before building, while the rig can still get in. It sits about 48 ft from the septic tank, so use a sealed tank with no soak pit nearby.</li></ul></div></div>
+<div class="in"><p class="note" style="margin-top:28px">This is a concept, not a construction drawing. An architect must fit it to a real survey and local setback, parking and height rules. A structural engineer must design the columns, overhangs, terrace loads and roof frame.</p></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+const R=(x,y,w,h,f,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${extra}/>`;
+const T=(x,y,t,s=1.1,c='',a='middle')=>t.split('|').map((l,i)=>`<text x="${x}" y="${y+i*s*1.2}" font-size="${i?s*.92:s}" text-anchor="${a}" font-weight="${i?400:700}" ${c?`style="fill:${c}"`:''}>${l}</text>`).join('');
+const W='stroke="var(--ink)" stroke-width=".32"';
+// room: x1,y1,x2,y2,fill,label,labelX,labelY,size
+const room=([a,b,c,d,f,l,lx,ly,s])=>({r:R(a,b,c-a,d-b,`var(--${f})`,W),t:l?T(lx??(a+c)/2,ly??(b+d)/2,l,s):''});
+const line=(a,b,c,d,col,w)=>`<path d="M${a} ${b}L${c} ${d}" stroke="${col}" stroke-width="${w}" fill="none"/>`;
+const door=([o,x,y,w,s])=>o=='h'
+ ?line(x,y,x+w,y,'var(--room)',.5)+`<path d="M${x} ${y}V${y+s*w}A${w} ${w} 0 0 ${s>0?0:1} ${x+w} ${y}" fill="none" stroke="var(--furn)" stroke-width=".13"/>`
+ :line(x,y,x,y+w,'var(--room)',.5)+`<path d="M${x} ${y}H${x+s*w}A${w} ${w} 0 0 ${s>0?1:0} ${x} ${y+w}" fill="none" stroke="var(--furn)" stroke-width=".13"/>`;
+const win=([a,b,c,d])=>line(a,b,c,d,'var(--room)',.5)+line(a,b,c,d,'var(--water)',.24);
+const gap=([a,b,c,d,f])=>line(a,b,c,d,`var(--${f})`,.5);
+const F='fill="none" stroke="var(--furn)" stroke-width=".14"';
+const box=(x,y,w,h,r=.3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" ${F}/>`;
+const bedS=(x,y)=>box(x,y,6,6.5)+box(x+.5,y+4.8,2.2,1.3)+box(x+3.3,y+4.8,2.2,1.3);
+const bedW=(x,y)=>box(x,y,6.5,5)+box(x+.4,y+.4,1.3,1.9)+box(x+.4,y+2.7,1.3,1.9);
+const app=(x,y,w,h,l,s)=>R(x,y,w,h,'var(--wet)','stroke="var(--water)" stroke-width=".2" rx=".2"')+(l?T(x+w/2,y+h/2+(l.includes('|')?-.2:.3),l,s,'var(--water)'):'');
+const washer=(x,y)=>app(x,y,2,2)+`<circle cx="${x+1}" cy="${y+1.1}" r=".6" fill="none" stroke="var(--water)" stroke-width=".18"/>`;
+const sofa=(x,y,w)=>box(x,y,w,2.6,.5)+line(x,y+.8,x+w,y+.8,'var(--furn)',.14);
+const stair=()=>{let o='';for(let i=0;i<=8;i++)o+=line(21.6+i*.84,27.2,21.6+i*.84,34.8,'var(--furn)',.13);return o+line(21.6,31,28.4,31,'var(--ink)',.25)};
+const build=(rooms,gaps,doors,wins,furn)=>{const q=rooms.map(room);return q.map(x=>x.r).join('')+gaps.map(gap).join('')+wins.map(win).join('')+doors.map(door).join('')+furn+q.map(x=>x.t).join('')};
+const cam=(n,x,y,a,k=1,h=k)=>`<g class="cam"><path transform="translate(${x} ${y}) rotate(${a}) scale(${k} ${h})" d="M0 0L5 -2.4V2.4Z" fill="var(--red)" opacity=".22"/><circle cx="${x}" cy="${y}" r=".85" fill="#b3311a"/><text x="${x}" y="${y+.38}" font-size="1.1" font-weight="700" text-anchor="middle" style="fill:#fff">${n}</text></g>`;
+const wat=(x,y,w,h,l,s=1)=>`<g class="wat">${R(x,y,w,h,'var(--wet)','stroke="var(--water)" stroke-width=".18" stroke-dasharray=".6 .4"')}${T(x+w/2,y+h/2-(l.split('|').length-1)*.5+.3,l,s,'var(--water)')}</g>`;
+const car=(x,y)=>`<g>${R(x,y,6,14.5,'var(--furn)','rx="1.6"')}${R(x+.8,y+3.6,4.4,2.4,'var(--sky)','rx=".5"')}${R(x+.9,y+10.6,4.2,1.7,'var(--sky)','rx=".4"')}</g>`;
+const north=(x,y)=>`<g transform="translate(${x} ${y}) rotate(-23)"><path d="M0 -2.2L1 1.2L0 .5L-1 1.2Z" fill="var(--ink)"/><text y="-2.6" font-size="1.2" font-weight="700" text-anchor="middle">N</text></g>`;
+
+// Ground and site
+let bikes='';for(let i=0;i<4;i++){const x=7.5+i*3;bikes+=`<circle cx="${x}" cy="38.7" r=".9" ${F}/><circle cx="${x}" cy="42.9" r=".9" ${F}/>`+line(x,39.6,x,42,'var(--furn)',.5)+line(x-.8,39.8,x+.8,39.8,'var(--furn)',.2)}
+$('g').innerHTML=R(-1,46,59,6,'var(--core)')+T(20,49.8,'Road',1.5)
++R(0,0,57,45,'var(--room)','stroke="var(--earth)" stroke-width=".6"')
++R(41.2,.4,15.4,26,'var(--open)')+R(41.2,27,15.4,17.7,'var(--core)')+R(36.2,35.3,4.8,9.4,'var(--core)')
++T(47,13.4,'Garden|16 × 26')+car(43.2,28)+car(50.3,28)+T(49,43.9,'2 cars · 16 × 18')
++bikes+T(23,40.8,'4 bikes|12 × 7')
++line(41,45,56.8,45,'var(--room)',.8)+line(36.3,45,40.6,45,'var(--room)',.8)+T(49,47.6,'Car gate',1.05)+T(38.4,47.6,'Walk gate',1.05)
++build([
+[28,5,41,21,'rent','Living|13 × 16',34.5,11.5],[19,5,28,13,'rent','Kitchen|9 × 8',25.4,9.9],[15,5,19,13,'wet','Bath|4 × 8',17,8.6,1],
+[4,5,15,16,'rent','Bedroom 2|11 × 11',9.5,7],[4,16,12,21,'wet','Bath 1|8 × 5',6.7,18],
+[4,21,18,35,'rent','Bedroom 1|14 × 14',10,24.2],[18,21,23,27,'rent','Store,|washer',20.5,23.8,1],
+[23,21,28,27,'core','Family|store|5 × 6',25.3,22.9,1],[28,21,41,27,'core','Family lobby|13 × 6',33.6,23.6],[18,27,32,35,'core',''],[32,27,37,35,'core','Power,|network|5 × 8',34.5,30.5,1]
+],[[28,13.3,28,20.7,'rent'],[28.6,27,31.7,27,'core'],[28,22.6,28,25.6,'core']],
+[['v',41,16.5,3.5,-1],['v',41,22.2,3.5,-1],['h',20,13,3,-1],['h',15.6,13,2.5,-1],['v',15,13.2,2.5,-1],['h',14,21,3,1],['h',9.1,21,2.5,-1],['h',19,21,2.5,1],['h',33,27,2.6,1]],
+[[31,5,38,5],[21,5,26,5],[16,5,18,5],[7,5,12,5],[4,9,4,13],[4,17.5,4,19.5],[4,25,4,30],[8,35,14,35],[41,8,41,13]],
+bedS(8,28)+bedW(4.5,10.3)+box(19.3,5.3,6.1,1.9,0)+app(25.5,5.3,2.3,2.3,'Fridge',.68)+sofa(30.5,5.6,7)+stair())
++R(12.2,15.8,15.6,5,'var(--rent)')+R(15.2,13.2,12.6,3,'var(--rent)')+T(21.5,17.6,'Dining|13 × 8')
++R(37,27,4,8,'none','stroke="var(--furn)" stroke-width=".15" stroke-dasharray=".6 .4"')+T(39,30.2,'Covered|walk',.95)
++T(19.8,30.6,'Family|stair',.95)
++T(41.6,19,'← Rental door',1.05,'var(--red)','start')+T(41.6,24.6,'← Family door',1.05,'var(--red)','start')
++wat(47.5,2,8.5,8.5,'Rain sump|10,000 L|(underground)',1)+wat(51,20,5.3,5.5,'Recharge|pit',1)+wat(.6,.7,7,3.6,'Septic tank',1)+`<g class="wat"><circle cx="54.8" cy="13.4" r=".95" fill="var(--water)"/><circle cx="54.8" cy="13.4" r=".4" fill="var(--room)"/>${T(54,15.6,'Borewell',1,'var(--water)')}</g>`
++cam(1,41,44.4,100,1.4)+cam(2,56.3,44.4,115,1.4)+cam(9,31,36,38,3.8)+cam(3,2.4,36.8,45)+cam(4,2,20,-90)+cam(5,28,4,0)+cam(6,56,1.4,117,5.2,2.2)+cam(7,40,26,205)+cam(10,42.1,26.2,-22)
++T(28.5,-1.2,'57 ft',1.2)+`<text transform="translate(57.6 14) rotate(90)" font-size="1.1" text-anchor="middle">45 ft</text>`+north(1.8,49.8);
+
+// First floor
+$('f').innerHTML=build([
+[41,10,46,27,'open',''],[4,35,18,38,'open','South balcony · 14 × 3',11,36.8,1],
+[24,5,41,27,'room','Living and dining|17 × 16',31.5,13.2,1.25],[36,5,41,10,'wet','Puja|5 × 5',38.5,7.4],
+[19,5,24,13,'room','Study|5 × 8',21.5,7.6],[15,5,19,13,'wet','Bath|4 × 8',17,8.6,1],[4,5,15,16,'room','Bedroom 2|11 × 11',9.5,7],
+[15,13,24,27,'room',''],[4,16,12,21,'wet','Master bath|8 × 5',7.4,18],[12,16,18,21,'room','Wardrobe|6 × 5',15,18.2,1],
+[4,21,18,35,'room','Master bedroom|14 × 14',9.5,25.6],[18,27,32,35,'core',''],
+[32,24,41,35,'room','Kitchen|9 × 11',35.6,30]
+],[[24,13.3,24,26.7,'room'],[28.2,27,31.8,27,'room'],[32.2,27,40.8,27,'room']],
+[['v',41,16,4,-1],['v',36,6.6,2.6,-1],['h',20,13,2.6,-1],['h',15.6,13,2.5,-1],['v',15,13.2,2.5,-1],['v',18,22.5,3,-1],['h',12.4,21,2.4,1],['h',9.2,21,2.5,-1],['h',38.7,24,-3.2,-1],['h',5,35,4,-1]],
+[[26,5,34,5],[20,5,23,5],[16,5,18,5],[7,5,12,5],[4,8,4,9.8],[4,17.5,4,19.5],[4,24,4,27],[41,11,41,15],[41,27.8,41,32],[34,35,39,35],[41,6,41,9]],
+bedS(9.5,28)+bedW(4.5,10.3)+sofa(26,5.6,7)+box(28.5,17.6,6,2.8)+[29.5,31.5,33.5].map(x=>box(x-.6,16.4,1.2,.9)+box(x-.6,20.7,1.2,.9)).join('')+box(38.9,24.4,1.8,10.2,0)+box(32.4,32.9,6.4,1.8,0)+app(32.3,24.5,2.6,3,'Big|fridge',.82)+stair())
++T(20.6,18.2,'Hall',1.1)+T(19.8,31.4,'Stair',1)
++`<text transform="translate(43.9 19) rotate(90)" font-size="1.15" font-weight="700" text-anchor="middle">East balcony · 5 × 17</text>`;
+
+// Second floor
+const swing=`<g>${R(29.8,7.6,7.8,8,'none','stroke="var(--earth)" stroke-width=".4"')}${[31.7,33.7,35.7].map(x=>line(x,7.6,x,15.6,'var(--earth)',.18)).join('')}${R(30.9,9,5.6,2.2,'var(--earth)','rx=".5"')}${R(30.2,11.8,7,3.3,'var(--open)')}${T(33.7,13.1,'Jhoola|8 × 8')}</g>`;
+const wall=d=>`<path d="${d}" fill="none" stroke="var(--red)" stroke-width=".75"/>`;
+$('s').innerHTML=build([
+[4,5,41,35,'open',''],[4,5,18,16,'room','Gym or media|14 × 11',11,10.4],[18,5,28,16,'rent','Tech room|10 × 11',22.4,10.6],[4,16,12,21,'wet','Bath|8 × 5',8,18],[12,16,28,21,'room','Hall',20,18.8],
+[4,21,18,35,'room','Bedroom 3|14 × 14',10,24.2],[18,21,32,27,'room',''],[23,21,28,23.6,'core','Laundry|5 × 2.5',25.5,25,.95],[18,27,32,35,'core','']
+],[[18.2,21,22.8,21,'room'],[28.2,27,31.8,27,'room'],[23,23.6,28,23.6,'core']],
+[['v',32,22.5,3.2,1],['v',28,16.8,3.2,1],['h',13.5,16,2.8,-1],['h',19.2,16,3,-1],['v',12,17,2.5,-1],['v',18,22.5,3,-1]],
+[[7,5,15,5],[4,8,4,13],[4,17.5,4,19.5],[4,24,4,29],[8,35,14,35],[20,5,26,5],[28,7,28,12]],
+box(18.3,5.3,9.4,2.2,0)+box(25.5,7.5,2.2,8.1,0)+box(21.6,7.9,1.8,1.3,.4)+box(23.8,12,1.4,1.6,.4)+bedS(8,28)+washer(23.4,21.3)+box(25.9,21.3,1.8,1.6)+box(26.2,21.6,1.2,1)+stair())
++swing+T(36.4,20.6,'Open|terrace')+wall('M28.3 5H41V35H32.3')+T(34.6,4,'4 ft child-safe wall',1.1,'var(--red)')+R(32.5,26.2,4.6,7.8,'var(--open)','stroke="var(--furn)" stroke-width=".2"')+[27.4,33].map(y=>line(33,y,36.6,y,'var(--furn)',.5)).join('')+T(34.8,30,'Kitchen|garden',1)+T(19.8,31.4,'Stair',1)+cam(8,29.2,20.2,-35);
+
+// Roof
+let pv='';for(let r=0;r<4;r++)for(let c=0;c<3;c++)pv+=R(5.3+c*3.85,5.5+r*7.3,3.7,7.1,'var(--pv)','stroke="#9db7cf" stroke-width=".15"');
+$('r').innerHTML=R(4,5,37,30,'var(--open)',W)+`<path d="M4 5H28V16H32V35H4Z" fill="var(--room)" ${W}/>`
++R(18,27,14,8,'var(--core)',W)+stair()+T(19.8,31.4,'Stair',1)+door(['h',28.7,27,3,-1])
++pv+R(5.8,28.4,10.4,5,'var(--wet)','rx=".6" stroke="var(--water)" stroke-width=".25"')+T(11,30.5,'Water tanks|below panels',1.05,'var(--water)')
++R(6.6,14.2,8.8,3.4,'var(--pv)')+T(11,15.6,'12 solar panels|tilted south',1.05,'#fff')
++T(23,10,'Space for|more solar',1.05)+wall('M18 35H4V5H28V16H32V27')+T(11,4,'4 ft child-safe wall',1.1,'var(--red)')+T(25,21.6,'Roof deck',1.15)+T(34.6,10,'Terrace|one floor below',1.1);
+
+// Street front
+const H=y=>40-y,X=x=>x+27;
+const hr=(x,y,w,h,f,e='')=>R(X(x),H(y+h),w,h,f,e);
+const slats=(x,y,w,h)=>{let o=hr(x,y,w,h,'#6d3b20');for(let i=0;i<w;i+=.9)o+=hr(x+i,y,.5,h,'#b8703f');return o};
+const glass=(x,y,w,h)=>hr(x,y,w,h,'url(#gl)')+hr(x+w/2-.08,y,.16,h,'#33474c');
+const tree=(x,s)=>`<g transform="translate(${x} 40) scale(${s})"><path d="M-.5 0C-.2 -5 -.6 -8 0 -11H.8C.5 -7 .7 -4 1 0Z" fill="#6b4630"/><ellipse cx="0" cy="-13" rx="6" ry="5" fill="#3f7a45"/><ellipse cx="-2" cy="-15" rx="4" ry="3" fill="#5b9a55"/></g>`;
+const back=(x,c)=>hr(x,.9,6,3,c,'rx=".8"')+`<path d="M${X(x+.8)} ${H(3.7)}L${X(x+1.5)} ${H(5.6)}H${X(x+4.5)}L${X(x+5.2)} ${H(3.7)}Z" fill="#24363b"/>`+hr(x+.3,2.6,1,.5,'#e0503a')+hr(x+4.7,2.6,1,.5,'#e0503a')+hr(x+.5,0,1.1,1.2,'#1c2426')+hr(x+4.4,0,1.1,1.2,'#1c2426');
+$('front').innerHTML=`<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d58c"/><stop offset="1" stop-color="#e39b55"/></linearGradient></defs>`
++`<path d="M0 34C14 27 24 32 38 29C60 25 84 33 114 26V47H0Z" fill="#6fa58f" opacity=".45"/>`+tree(10,1.25)+tree(3,.7)+tree(98,1.15)+tree(107,.8)
++hr(37.2,22,.35,9.4,'#6d3b20')+hr(29.4,31.2,8.7,.6,'#8a4d2a')+line(X(35.2),H(31.2),X(35.2),H(24.5),'#4b2a18',.14)+hr(29.5,24,6.2,.6,'#a8402a')+hr(29.8,24.6,5.6,1.7,'#c9674e')
++hr(4,0,33,11,'var(--shade)')+hr(37,0,4,11,'#4d5a5b')+hr(40.3,0,.7,11,'var(--house)')
++hr(4,11,37,11,'var(--house)')+hr(4,22,28,11,'var(--house)')+hr(4,10.6,37,.8,'var(--shade)')+hr(4,21.8,37,.7,'var(--shade)')+hr(3,32.6,30,.9,'var(--shade)')
++slats(19,1,12,31)+glass(23,13,4,7)+glass(23,24,4,6)
++glass(7,3,8,5)+glass(6,12,10,7.5)+glass(7,24.5,8,6)+glass(33.6,14.5,5.4,4.5)
++hr(3.4,10.8,15,.8,'#a8402a')+hr(3.4,11.6,15,2.6,'#bfe3ea','opacity=".6"')+hr(3.4,14.1,15,.2,'#33474c')
++hr(41,10.8,5,.8,'#a8402a')+hr(41,11.6,5,2.6,'#bfe3ea','opacity=".7"')+hr(41,14.1,5,.2,'#33474c')+hr(32,22.5,9,4,'#bfe3ea','opacity=".6"')+hr(32,26.4,9,.25,'#33474c')
++hr(18,33.5,14,8.5,'var(--house)')+hr(17.4,42,15.2,.7,'var(--shade)')+hr(22.5,35,5,4.5,'url(#gl)')+hr(4,33.5,14,4,'var(--house)')+hr(3.6,37.4,14.4,.4,'var(--shade)')+hr(5.5,33.5,.3,7.5,'#33474c')+hr(16.5,33.5,.3,7.5,'#33474c')+`<path d="M${X(4.2)} ${H(40.6)}H${X(17.6)}L${X(17.1)} ${H(43)}H${X(4.8)}Z" fill="#1c3f66"/>`+[8.7,13.2].map(x=>line(X(x),H(40.6),X(x),H(43),'#9db7cf',.15)).join('')
++back(42.7,'#e9eeee')+back(50,'#a8402a')
++R(0,40,114,7,'#8c3623')+R(0,42,114,5,'#4a5355')+hr(0,0,35.5,3,'var(--house)')+hr(0,2.8,35.5,.4,'#a8402a')+hr(56.6,0,.9,5,'var(--house)')
++T(25,19,'Family home',1.7,'','end')+T(25,33-1.5,'Rental home',1.7,'','end')+line(25.6,18.5,30,18.5,'var(--ink)',.15)+line(25.6,31,30.8,31,'var(--ink)',.15);
+
+$('auto').innerHTML=[
+['Arriving','The gate reads your number plate and asks for a second check, such as your phone. Lights, fans, ACs and curtains follow the rooms in use.'],
+['At your door','The video bell shows who is there on your phone and on screens in the living room and tech room. Talk to them first, then choose to open.'],
+['Security','Cameras tell people, vehicles and animals apart. You get a clip when someone comes through a gate or over the front wall, and at night the lights turn on.'],
+['Your Jarvis','Ask by voice in any family room: “Good night” locks doors, closes curtains, turns off lights and arms the outside cameras.'],
+['Power','Washing machine, pump and geyser run while the sun is strong. In a power cut the battery takes over the essential circuit.'],
+['Water','The borewell pump tops up the sump when rain runs short. Sensors fill the tanks, stop overflow, find leaks and water the garden only when the soil is dry.'],
+].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('cams').innerHTML=['Walk gate, facing the road: faces of people coming in','Car gate, facing the road: vehicles and number plates','Bikes and front southwest corner','West side passage','Back wall and north passage','Garden and both east doors, with a zoomed lens to reach the doors','Inside the family lobby','Terrace and its doors (on the second floor plan)','Front wall, high up, facing the road: both gates, the back of the car area and anyone climbing over near them','Family door video bell, at face height'].map(x=>`<li>${x}</li>`).join('');
+for(const[i,c]of[['lcam','nocam'],['lwat','nowat']])$(i).addEventListener('change',e=>$('main').classList.toggle(c,!e.target.checked));
+}</script></body></html>
