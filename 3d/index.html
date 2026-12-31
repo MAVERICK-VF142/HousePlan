@@ -101,10 +101,10 @@ wall(g,z,4,5,41,5,[['w',7,12],['w',16,18],['w',21,26],['w',31,38]],m.grey);wall(
 wall(g,z,4,35,37,35,[['w',8,14],['w',23,27]],m.grey);wall(g,z,41,5,41,27,[['w',8,13],['d',16.5,20],['d',22.2,25.7]],m.grey);wall(g,z,37,27,41,27,[],m.grey);wall(g,z,37,27,37,35,[],m.grey);
 I(g,z,15,5,15,16,[['d',13.2,15.7]]);I(g,z,19,5,19,13);I(g,z,28,5,28,13);I(g,z,15,13,28,13,[['d',15.6,18.1],['d',20,23]]);I(g,z,4,16,15,16);I(g,z,12,16,12,21);
 I(g,z,4,21,41,21,[['d',9.1,11.6],['d',14,17,1],['d',19,21.5,1]]);I(g,z,18,21,18,35);I(g,z,23,21,23,27);I(g,z,28,21,28,27,[['o',22.6,25.6]]);I(g,z,18,27,37,27,[['o',28.6,31.7],['d',33,35.6,1]]);I(g,z,32,27,32,35);
-bed(g,z,8,28,6,6.6,'s');bed(g,z,4.5,10,6.6,5,'w');counter(g,z,19.3,5.3,25.3,7.3);B(g,25.5,5.4,27.7,7.6,z,z+5.6,m.steel);sofa(g,z,30.5,5.6,7);table(g,z,20.5,17.2,25,19.4);for(const x of[21,23.2])for(const y of[15.7,19.5])chair(g,z,x,y);
+bed(g,z,8,28,6,6.6,'s');bed(g,z,4.5,10,6.6,5,'w');counter(g,z,19.3,5.3,27.7,7.3);counter(g,z,25.7,7.3,27.7,10.3);B(g,25.4,10.4,27.7,12.7,z,z+5.6,m.steel);B(g,25.25,10.7,25.4,10.8,z+2.4,z+4.4,m.dark);B(g,26,7.8,27.4,9.6,z+2.9,z+2.98,m.tv);B(g,26.4,7.8,27.7,9.6,z+5.5,z+6.4,m.steel);B(g,27,8.3,27.7,9.1,z+6.4,z+9.9,m.steel);B(g,19.25,7.6,20.2,9.8,z,z+7.2,m.sand);sofa(g,z,30.5,5.6,7);table(g,z,20.5,17.2,25,19.4);for(const x of[21,23.2])for(const y of[15.7,19.5])chair(g,z,x,y);
 B(g,19,24.5,21,26.6,z,z+2.8,m.white);B(g,33,33,36,34.6,z,z+6,m.dark);for(let i=0;i<6;i++){B(g,33.2,32.95,35.8,33,z+.6+i*.9,z+1.2+i*.9,m.steel);B(g,33.4,32.9,33.6,32.96,z+.8+i*.9,z+1+i*.9,m.bulb)}B(g,36.3,28,36.65,31.5,z+2.5,z+5.5,m.steel);stairs(g,z);B(g,40.4,34.4,41.3,35.3,0,11,m.wall);
 B(g,28.2,5.3,28.24,12.7,z,z+9.9,m.sand);B(g,17.76,21.3,17.8,34.7,z,z+9.9,m.sand);B(g,18.2,27.2,18.26,34.7,z,z+15,m.earth);rug(g,z,30,9.2,38.5,14.5,m.rug2);table(g,z-1,32,10.4,36,12.8);tv(g,z,28.25,9,28.4,12.6);B(g,28.3,8.6,29.6,13,z,z+1.6,m.wood);pot(g,z,39.7,6.4);drape(g,z,31,38,5.35,m.sand);lite(g,z,34,12);fan(g,z,34.5,14);lite(g,z,22.5,17);pic(g,z,18.6,20.7,19,20.78,m.fab);
-B(g,19.4,5.35,20.8,6.5,z+5.4,z+7.4,m.sand);B(g,20.8,5.35,25.3,6.5,z+7.3,z+8.2,m.sand);B(g,21.5,5.8,23.3,7,z+2.9,z+2.97,m.tv);lite(g,z,23,10);
+B(g,19.4,5.35,20.8,6.5,z+5.4,z+7.4,m.sand);B(g,20.8,5.35,25.3,6.5,z+7.3,z+8.2,m.sand);B(g,22.4,5.7,24.6,6.9,z+2.9,z+2.97,m.steel);lite(g,z,23,10);
 loo(g,z,17.7,6.6,'n');basin(g,z,16.1,9.4);lite(g,z,17,9);loo(g,z,5.7,17.6,'w');basin(g,z,8.3,17);lite(g,z,8,18.5);
 cup(g,z,4.4,21.4,6.4,24.4);drape(g,z,8,14,34.35,m.fab);fan(g,z,11,27);lite(g,z,13.5,24.5);rug(g,z,6.5,24.8,15.5,30,m.rug);B(g,14.4,32.6,16,34.4,z,z+1.8,m.wood);tv(g,z,11,21.25,14,21.35);
 cup(g,z,12.6,5.4,14.7,8.6);drape(g,z,7,12,5.35,m.green);lite(g,z,9.5,10.5);rug(g,z,6,8.4,12.6,13,m.rug2);
@@ -114,9 +114,9 @@ B(g,39.2,21.4,40.6,22,z,z+2.4,m.wood);cup(g,z,24,21.3,27.4,22.8,m.sand);lite(g,z
 wall(g,z,4,5,41,5,[['w',7,12],['w',16,18],['w',20,23],['w',26,34]]);wall(g,z,4,5,4,35,[['w',8,9.8],['w',17.5,19.5],['w',24,27]]);
 wall(g,z,4,35,41,35,[['g',5,9],['w',10.5,16.5],['w',23,27],['w',34,39]]);wall(g,z,41,5,41,35,[['w',6,9],['w',11,15],['g',16,20],['w',24.8,28]]);
 I(g,z,15,5,15,16,[['d',13.2,15.7]]);I(g,z,19,5,19,13);I(g,z,24,5,24,13);I(g,z,15,13,24,13,[['d',15.6,18.1],['d',20,22.6]]);I(g,z,4,16,18,16);I(g,z,12,16,12,21);I(g,z,18,16,18,35,[['d',22.5,25.5]]);
-I(g,z,4,21,18,21,[['d',9.2,11.7],['d',12.4,14.8,1]]);I(g,z,18,27,32,27,[['o',28.2,31.8]]);I(g,z,32,24,32,35);I(g,z,32,24,41,24,[['o',35.5,38.7]]);B(g,38.55,24.2,38.7,27.3,z,z+7,m.wood);I(g,z,36,5,36,10,[['d',6.6,9.2]]);I(g,z,36,10,41,10);
+I(g,z,4,21,18,21,[['d',9.2,11.7],['d',12.4,14.8,1]]);I(g,z,18,27,32,27,[['o',28.2,31.8]]);I(g,z,32,24,32,35);I(g,z,32,24,35.1,24);B(g,35.1,23.8,40.7,24.2,z+9,z+9.98,m.inner);I(g,z,36,5,36,10,[['d',6.6,9.2]]);I(g,z,36,10,41,10);
 bed(g,z,9.5,28,6,6.6,'s');bed(g,z,4.5,10,6.6,5,'w');sofa(g,z,26,5.6,7);B(g,28,10,31,11.6,z,z+1.3,m.wood);table(g,z,28.5,17.5,34.5,20.5);for(const x of[29,31,33])for(const y of[16,20.8])chair(g,z,x,y);
-counter(g,z,38.8,24.5,40.7,34.7);counter(g,z,32.4,32.8,38.8,34.7);B(g,32.3,24.5,34.9,27.5,z,z+6.2,m.steel);B(g,34.9,25.96,34.95,26.04,z+.2,z+6.1,m.dark);B(g,34.9,25.7,35.1,25.8,z+2.5,z+4.6,m.dark);B(g,34.9,26.2,35.1,26.3,z+2.5,z+4.6,m.dark);B(g,37,5.4,40,7,z,z+2.5,m.wood);B(g,37.8,5.6,39.2,6.6,z+2.5,z+4.6,m.earth);table(g,z,19.4,5.5,23.6,7.4);chair(g,z,20.9,8);stairs(g,z);
+counter(g,z,38.8,25.8,40.7,34.7);B(g,38.1,24.4,40.7,25.8,z,z+2.7,m.wood);B(g,38,23.8,40.7,25.8,z+2.7,z+2.9,m.dark);for(const x of[38.7,40.1]){cyl(g,x,23,.5,z+1.9,z+2.1,m.earth);cyl(g,x,23,.08,z,z+1.9,m.dark);cyl(g,x,24.8,.03,z+6.6,z+9.9,m.dark);cyl(g,x,24.8,.3,z+6.1,z+6.7,m.bulb)}counter(g,z,32.4,32.8,38.8,34.7);B(g,32.3,24.5,34.9,27.5,z,z+6.2,m.steel);B(g,34.9,25.96,34.95,26.04,z+.2,z+6.1,m.dark);B(g,34.9,25.7,35.1,25.8,z+2.5,z+4.6,m.dark);B(g,34.9,26.2,35.1,26.3,z+2.5,z+4.6,m.dark);B(g,37,5.4,40,7,z,z+2.5,m.wood);B(g,37.8,5.6,39.2,6.6,z+2.5,z+4.6,m.earth);table(g,z,19.4,5.5,23.6,7.4);chair(g,z,20.9,8);stairs(g,z);
 fl(g,z,4.3,21.3,17.7,34.7,m.oak);fl(g,z,4.3,5.3,14.7,15.7,m.oak);fl(g,z,19.2,5.3,23.8,12.8,m.oak);
 B(g,24.2,5.3,24.24,12.7,z,z+9.9,m.green);B(g,17.7,25.7,17.74,34.7,z,z+9.9,m.green);B(g,4.3,15.76,13,15.8,z,z+9.9,m.sand);B(g,18.31,27.3,18.35,34.7,z+5.3,z+15,m.fab);B(g,18.2,26.76,28,26.8,z,z+9.9,m.sand);rug(g,z,25.6,8.8,34,13.4,m.rug);tv(g,z,24.25,9.2,24.4,12.8);sofa(g,z,26,5.6,7);B(g,24.4,8.6,25.6,13,z,z+1.5,m.wood);pot(g,z,34.8,6);pot(g,z,40,13.4);drape(g,z,26,34,5.35,m.sand);lite(g,z,30,9);lite(g,z,36.5,17);fan(g,z,30,12.5);for(const x of[30,31.5,33]){cyl(g,x,19,.03,z+6.3,z+9.9,m.dark);cyl(g,x,19,.45,z+5.8,z+6.4,m.bulb)}
 pic(g,z,20,26.6,24.5,26.72,m.gold);pic(g,z,25.2,26.6,27.4,26.72,m.earth);B(g,20,25.6,27,26.6,z,z+2.6,m.wood);lite(g,z,21,20);
@@ -204,12 +204,12 @@ const S=[
 ['The street side','Wooden screen in front of the stair, solar on top, and two gates: one to walk in, one for cars.',[[38.4,66,0]],[24,22,15]],
 ['Garden','The walk gate brings you past the cars to the garden. The rain sump is under it, with the borewell at the wall.',[[38.4,47,0],[38.7,40,.1],[39.2,31,.1],[41.9,27.6,.1],[45,24,.3],[46.5,22.5,.3]],[50,8,2]],
 ['Rental: living room','The rental has its own east door. This is the tenant’s living room, 13 × 16 ft.',[[44,18.3,.3],[41,18.3,1],[38.6,17.8,1],[37.6,17.5,1]],[31,7,3.2]],
-['Rental: kitchen','A compact kitchen with its own fridge, next to the dining table.',[[34,15.6,1],[28.5,14.5,1],[21.6,14.4,1],[21.5,11.9,1]],[24.6,6,3]],
+['Rental: kitchen','An L-shaped counter with the sink under the window and the hob on the east wall. The fridge is near the door.',[[34,15.6,1],[28.5,14.5,1],[21.6,14.4,1],[21.5,11.9,1]],[26.2,7.6,3]],
 ['Rental: bedroom','The larger rental bedroom, 14 × 14 ft, with its own bathroom.',[[21.5,14.4,1],[17.2,14.5,1],[15.6,18,1],[15.6,22.8,1],[16,23.4,1]],[9,32,2]],
 ['Family lobby','Back outside and in through your own door. The power and network room is ahead: solar battery, recorder and the AI computer.',[[15.6,22,1],[15.6,18,1],[17.2,14.5,1],[28.5,14.5,1],[36,17,1],[41,18.3,1],[44,18.8,.3],[44.2,23.8,.3],[41,24,1],[36.5,23.4,1],[34.6,23.3,1]],[34.2,33,2.6]],
 ['Living and dining','Up one floor to your main living space, with dining, TV wall and big north windows.',[[33,24.3,1],[30.2,25,1],...up(1),[30,24.6,11.5],[26,22.8,11.5]],[32.5,9,3.4]],
-['Family kitchen','The fridge is just inside the door on your right, so nobody crosses the cooking area.',[[30.5,23,11.5],[36.6,22.9,11.5],[37,24.6,11.5],[37.3,25.4,11.5]],[34.8,33,2.8]],
-['Puja room','In the northeast corner, opening from the living room.',[[37,22.9,11.5],[36.6,18,11.5],[34.9,13,11.5],[33.6,10,11.5]],[38.7,6.6,3.8]],
+['Family kitchen','Open to the dining area, with a breakfast counter for two. The fridge is at the entrance, so nobody crosses the cooking area.',[[30.5,23,11.5],[35,20.9,11.5],[36.3,21.4,11.5]],[37.6,31,2.6]],
+['Puja room','In the northeast corner, opening from the living room.',[[36.6,18,11.5],[34.9,13,11.5],[33.6,10,11.5]],[38.7,6.6,3.8]],
 ['East balcony','Morning sun and tea above your garden.',[[35.2,13,11.5],[37.4,18,11.5],[41,18,11.5],[43,18,11.5]],[49,6,-3]],
 ['Study','A quiet 5 × 8 ft room with a north window.',[[41,18,11.5],[37.4,17.6,11.5],[35.6,14.6,11.5],[25,14.5,11.5],[21.4,14.5,11.5],[21.5,12.2,11.5]],[21.4,5.5,3.6]],
 ['Bedroom 2','For the kids or guests, 11 × 11 ft.',[[21.4,14.5,11.5],[16,14.5,11.5],[13.6,14.4,11.5],[13,13.6,11.5]],[7.6,8,3]],
@@ -296,7 +296,7 @@ const R=[["street","From the street","Teak screen in front of the stair, balconi
 ["garden","street"]],
 ["rliving","Rental: living room","The tenant’s own living room, with split AC, fan and cove lighting.",0.4134,-0.232,[35.6,14.6,6.1],
 ["garden","rkitchen","rbed2"]],
-["rkitchen","Rental: kitchen","Hob with chimney, sink under the window, microwave and fridge.",0.4533,-0.265,[23.6,10.8,6.1],
+["rkitchen","Rental: kitchen","L-shaped counter with the sink under the window, hob on the east wall, and the fridge near the door.",0.5512,-0.324,[23.6,10.8,6.1],
 ["rliving","rbed2"]],
 ["rbed","Rental: bedroom 1","AC, fan, wardrobe, TV and warm cove light.",0.0838,-0.246,[14.6,24.4,6.1],
 ["rliving","rbed2"]],
@@ -306,7 +306,7 @@ const R=[["street","From the street","Teak screen in front of the stair, balconi
 ["garden","living"]],
 ["living","Living and dining","TV wall in walnut, sofa, dining for six under brass pendants, AC and cove light.",0.4917,-0.192,[29.4,13.7,16.6],
 ["kitchen","puja","ebalcony","study","master","bed2"]],
-["kitchen","Family kitchen","Fridge right inside the door, hob with chimney, oven, sink and water purifier.",0.7931,-0.335,[36.4,29.4,16.6],
+["kitchen","Family kitchen","Open to the dining area, with a breakfast counter for two. The fridge is right at the entrance.",0.6349,-0.397,[36.2,29.4,16.6],
 ["living","ebalcony"]],
 ["puja","Puja room","Marble platform, brass lamps and a soft golden light, in the northeast corner.",0.5096,-0.294,[38.3,8.9,16.5],
 ["living"]],

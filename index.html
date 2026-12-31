@@ -34,13 +34,13 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px}
 
 <main id="main">
 <section class="band"><div class="in"><h2>Ground floor: the rental and the plot</h2>
-<p>The rental has its own east door, kitchen, two bathrooms, electricity meter and water meter. Your family uses a different door that leads only to your lobby and stair.</p>
+<p>The rental has its own east door, kitchen, two bathrooms, electricity meter and water meter. Its kitchen has an L-shaped counter with the sink under the window, the hob on the east wall, a pantry shelf, and the fridge near the door. Your family uses a different door that leads only to your lobby and stair.</p>
 <div class="layers"><label><input type="checkbox" id="lcam" checked>Show cameras</label><label><input type="checkbox" id="lwat" checked>Show water and drainage</label></div>
 <div class="scroll big"><svg id="g" viewBox="-1 -3 61 55" role="img" aria-label="Ground floor and site plan"></svg></div>
 <p class="note">All sizes in feet, measured to wall centres. Plot size is a satellite estimate. The top of each drawing points about 23° east of true north.</p></div></section>
 
 <section class="band" style="background:var(--core)"><div class="in"><h2>First floor: your main living floor</h2>
-<p>The stair opens into a wide hall that flows into the living room. Kitchen in the southeast, puja in the northeast, master bedroom in the southwest, and a long balcony over the garden. The big fridge stands inside the kitchen, right beside the door, so it is one step in and out without crossing the cooking area.</p>
+<p>The stair opens into a wide hall that flows into the living room. Kitchen in the southeast, puja in the northeast, master bedroom in the southwest, and a long balcony over the garden. The kitchen is open to the dining area, with a breakfast counter for two in place of the wall. The big fridge stands right at the entrance, so nobody crosses the cooking area to reach it. The hob is at the far end under a strong chimney, to keep smoke and smell away from the living room.</p>
 <div class="scroll mid"><svg id="f" viewBox="1 3 48 37" role="img" aria-label="First floor plan"></svg></div></div></section>
 
 <section class="band"><div class="in two"><div><h2>Second floor: tech room and jhoola</h2><p>The stair opens into the hall, and both have a door to the terrace. When you come up, you face a clean art wall. The washing machine and sink are hidden behind it, with folding doors on the inner hall side. The same wall runs on to the terrace door, with a tall store cupboard behind flat, handle-free doors. Your tech room opens from the hall and gets soft north light. A third bedroom and a gym or media room fill the west side. A smooth 4 ft wall runs along every open edge. Behind the jhoola and along its open east side, on your left as you sit, jali walls rise to about 9 ft for shade, privacy and moving air. A clear glass roof slopes over the jhoola to keep rain off, and its gutter runs down to the rain sump. Flowering creepers grow from planters under the jalis and spread along the beams below the glass. The jhoola and the kitchen garden stand away from the edge, so they are harder to use as a step.</p><p class="note">Use laminated toughened glass, sealed to the house wall. An engineer must design the roof and jali frames for cyclone wind. The creepers get no rain under the glass, so give them drip watering.</p>
@@ -74,7 +74,7 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px}
 <li><b>Fits:</b> both main doors on the east, puja, borewell and water sump on the northeast side, family kitchen and power room in the southeast, master bedrooms in the southwest.</li>
 <li><b>Fits:</b> the west side is taller and heavier, and the northeast is open.</li>
 <li><b>Bends:</b> the road is on the south side, so the gates are at the southeast.</li>
-<li><b>Bends:</b> the rental kitchen is on the north side, because the family stair and power room take the southeast.</li></ul></div>
+<li><b>Bends:</b> the rental kitchen is on the north side, because the family stair and power room take the southeast. The cook still faces east.</li></ul></div>
 <div><h2>Put in before the plaster</h2><ul>
 <li>Empty conduits from every room, gate and roof corner to the network room.</li>
 <li>Network cable to each camera, Wi-Fi point and door panel.</li>
@@ -103,6 +103,9 @@ const box=(x,y,w,h,r=.3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx
 const bedS=(x,y)=>box(x,y,6,6.5)+box(x+.5,y+4.8,2.2,1.3)+box(x+3.3,y+4.8,2.2,1.3);
 const bedW=(x,y)=>box(x,y,6.5,5)+box(x+.4,y+.4,1.3,1.9)+box(x+.4,y+2.7,1.3,1.9);
 const app=(x,y,w,h,l,s)=>R(x,y,w,h,'var(--wet)','stroke="var(--water)" stroke-width=".2" rx=".2"')+(l?T(x+w/2,y+h/2+(l.includes('|')?-.2:.3),l,s,'var(--water)'):'');
+const hob=(x,y,w,h)=>box(x,y,w,h,.15)+[.27,.73].map(a=>[.27,.73].map(b=>`<circle cx="${x+w*a}" cy="${y+h*b}" r=".26" ${F}/>`).join('')).join('');
+const sink=(x,y,w,h)=>box(x,y,w,h,.3)+`<circle cx="${x+w/2}" cy="${y+h/2}" r=".16" ${F}/>`;
+const ell=d=>`<path d="${d}" ${F}/>`;
 const washer=(x,y)=>app(x,y,2,2)+`<circle cx="${x+1}" cy="${y+1.1}" r=".6" fill="none" stroke="var(--water)" stroke-width=".18"/>`;
 const sofa=(x,y,w)=>box(x,y,w,2.6,.5)+line(x,y+.8,x+w,y+.8,'var(--furn)',.14);
 const stair=()=>{let o='';for(let i=0;i<=8;i++)o+=line(21.6+i*.84,27.2,21.6+i*.84,34.8,'var(--furn)',.13);return o+line(21.6,31,28.4,31,'var(--ink)',.25)};
@@ -121,14 +124,14 @@ $('g').innerHTML=R(-1,46,59,6,'var(--core)')+T(20,49.8,'Road',1.5)
 +bikes+T(23,40.8,'4 bikes|12 × 7')
 +line(41,45,56.8,45,'var(--room)',.8)+line(36.3,45,40.6,45,'var(--room)',.8)+T(49,47.6,'Car gate',1.05)+T(38.4,47.6,'Walk gate',1.05)
 +build([
-[28,5,41,21,'rent','Living|13 × 16',34.5,11.5],[19,5,28,13,'rent','Kitchen|9 × 8',25.4,9.9],[15,5,19,13,'wet','Bath|4 × 8',17,8.6,1],
+[28,5,41,21,'rent','Living|13 × 16',34.5,11.5],[19,5,28,13,'rent','Kitchen|9 × 8',22.9,8.9],[15,5,19,13,'wet','Bath|4 × 8',17,8.6,1],
 [4,5,15,16,'rent','Bedroom 2|11 × 11',9.5,7],[4,16,12,21,'wet','Bath 1|8 × 5',6.7,18],
 [4,21,18,35,'rent','Bedroom 1|14 × 14',10,24.2],[18,21,23,27,'rent','Store,|washer',20.5,23.8,1],
 [23,21,28,27,'core','Family|store|5 × 6',25.3,22.9,1],[28,21,41,27,'core','Family lobby|13 × 6',33.6,23.6],[18,27,32,35,'core',''],[32,27,37,35,'core','Power,|network|5 × 8',34.5,30.5,1]
 ],[[28,13.3,28,20.7,'rent'],[28.6,27,31.7,27,'core'],[28,22.6,28,25.6,'core']],
 [['v',41,16.5,3.5,-1],['v',41,22.2,3.5,-1],['h',20,13,3,-1],['h',15.6,13,2.5,-1],['v',15,13.2,2.5,-1],['h',14,21,3,1],['h',9.1,21,2.5,-1],['h',19,21,2.5,1],['h',33,27,2.6,1]],
 [[31,5,38,5],[21,5,26,5],[16,5,18,5],[7,5,12,5],[4,9,4,13],[4,17.5,4,19.5],[4,25,4,30],[8,35,14,35],[41,8,41,13]],
-bedS(8,28)+bedW(4.5,10.3)+box(19.3,5.3,6.1,1.9,0)+app(25.5,5.3,2.3,2.3,'Fridge',.68)+sofa(30.5,5.6,7)+stair())
+bedS(8,28)+bedW(4.5,10.3)+ell('M19.3 5.3H27.7V10.3H25.7V7.2H19.3Z')+sink(22.4,5.6,2.2,1.3)+T(20.8,6.6,'Sink',.68)+hob(26,7.8,1.4,1.8)+T(26.7,7.1,'Hob',.68)+box(19.3,7.5,1,2.3,0)+app(25.4,10.4,2.3,2.3,'Fridge',.68)+sofa(30.5,5.6,7)+stair())
 +R(12.2,15.8,15.6,5,'var(--rent)')+R(15.2,13.2,12.6,3,'var(--rent)')+T(21.5,17.6,'Dining|13 × 8')
 +R(37,27,4,8,'none','stroke="var(--furn)" stroke-width=".15" stroke-dasharray=".6 .4"')+T(39,30.2,'Covered|walk',.95)
 +T(19.8,30.6,'Family|stair',.95)
@@ -144,11 +147,11 @@ $('f').innerHTML=build([
 [19,5,24,13,'room','Study|5 × 8',21.5,7.6],[15,5,19,13,'wet','Bath|4 × 8',17,8.6,1],[4,5,15,16,'room','Bedroom 2|11 × 11',9.5,7],
 [15,13,24,27,'room',''],[4,16,12,21,'wet','Master bath|8 × 5',7.4,18],[12,16,18,21,'room','Wardrobe|6 × 5',15,18.2,1],
 [4,21,18,35,'room','Master bedroom|14 × 14',9.5,25.6],[18,27,32,35,'core',''],
-[32,24,41,35,'room','Kitchen|9 × 11',35.6,30]
-],[[24,13.3,24,26.7,'room'],[28.2,27,31.8,27,'room'],[32.2,27,40.8,27,'room']],
-[['v',41,16,4,-1],['v',36,6.6,2.6,-1],['h',20,13,2.6,-1],['h',15.6,13,2.5,-1],['v',15,13.2,2.5,-1],['v',18,22.5,3,-1],['h',12.4,21,2.4,1],['h',9.2,21,2.5,-1],['h',38.7,24,-3.2,-1],['h',5,35,4,-1]],
+[32,24,41,35,'room','Open|kitchen|9 × 11',35.4,29.6]
+],[[35.2,24,40.8,24,'room'],[24,13.3,24,26.7,'room'],[28.2,27,31.8,27,'room'],[32.2,27,40.8,27,'room']],
+[['v',41,16,4,-1],['v',36,6.6,2.6,-1],['h',20,13,2.6,-1],['h',15.6,13,2.5,-1],['v',15,13.2,2.5,-1],['v',18,22.5,3,-1],['h',12.4,21,2.4,1],['h',9.2,21,2.5,-1],['h',5,35,4,-1]],
 [[26,5,34,5],[20,5,23,5],[16,5,18,5],[7,5,12,5],[4,8,4,9.8],[4,17.5,4,19.5],[4,24,4,27],[41,11,41,15],[41,24.8,41,28],[34,35,39,35],[41,6,41,9]],
-bedS(9.5,28)+bedW(4.5,10.3)+sofa(26,5.6,7)+box(28.5,17.6,6,2.8)+[29.5,31.5,33.5].map(x=>box(x-.6,16.4,1.2,.9)+box(x-.6,20.7,1.2,.9)).join('')+box(38.9,24.4,1.8,10.2,0)+box(32.4,32.9,6.4,1.8,0)+app(32.3,24.5,2.6,3,'Big|fridge',.82)+stair())
+bedS(9.5,28)+bedW(4.5,10.3)+sofa(26,5.6,7)+box(28.5,17.6,6,2.8)+[29.5,31.5,33.5].map(x=>box(x-.6,16.4,1.2,.9)+box(x-.6,20.7,1.2,.9)).join('')+ell('M38 23.8H40.7V34.7H32.4V32.9H38.9V25.8H38Z')+[38.7,40.1].map(x=>`<circle cx="${x}" cy="23" r=".55" ${F}/>`).join('')+T(39.1,21.2,'Breakfast|counter',.75)+hob(39.1,29.1,1.4,1.8)+sink(35.4,33.2,2.2,1.2)+app(32.3,24.5,2.6,3,'Big|fridge',.82)+stair())
 +T(20.6,18.2,'Hall',1.1)+T(19.8,31.4,'Stair',1)
 +`<text transform="translate(43.9 19) rotate(90)" font-size="1.15" font-weight="700" text-anchor="middle">East balcony · 5 × 17</text>`;
 
